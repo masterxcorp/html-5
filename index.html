@@ -3,18 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Curso Interactivo: Introducción a HTML5 y Estructura Web</title>
+  <title>Curso Interactivo: Introducción a HTML5 y Desarrollo Web</title>
 
   <!-- Bootstrap 5.3 CSS vía CDN -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous" />
   <!-- Bootstrap Icons vía CDN -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
-  <!-- Google Fonts: Inter y Fira Code -->
+  <!-- Google Fonts: Inter y Fira Code para código -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <style>
+    /* Variables y tipografía global */
     :root {
       --html-orange: #e34f26;
       --html-orange-light: #f06529;
@@ -36,7 +37,7 @@
       font-family: 'Fira Code', monospace !important;
     }
 
-    /* Barra de progreso de lectura fija bajo el navbar */
+    /* Barra de progreso fija bajo la navegación */
     #reading-progress-container {
       position: fixed;
       top: 62px;
@@ -50,26 +51,47 @@
     #reading-progress-bar {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, #e34f26, #f06529, #fd7e14);
+      background: linear-gradient(90deg, #e34f26, #f06529, #ffc107);
       transition: width 0.15s ease-out;
     }
 
-    /* Estilos Hero Section */
+    /* Hero Section */
     .hero-gradient {
-      background: linear-gradient(135deg, rgba(227, 79, 38, 0.09) 0%, rgba(253, 126, 20, 0.08) 55%, rgba(13, 110, 253, 0.06) 100%);
+      background: linear-gradient(135deg, rgba(227, 79, 38, 0.09) 0%, rgba(240, 101, 41, 0.06) 50%, rgba(13, 110, 253, 0.08) 100%);
       border-bottom: 1px solid var(--bs-border-color);
     }
 
     .html-badge {
-      background: linear-gradient(135deg, var(--html-orange), var(--html-orange-light));
+      background: linear-gradient(135deg, #e34f26, #f06529);
       color: #ffffff;
       font-weight: 800;
-      padding: 0.25rem 0.6rem;
-      border-radius: 0.375rem;
-      letter-spacing: -0.5px;
+      padding: 0.25rem 0.65rem;
+      border-radius: 0.45rem;
+      letter-spacing: -0.3px;
     }
 
-    /* Bloques de código */
+    .text-html {
+      color: var(--html-orange) !important;
+    }
+
+    .bg-html {
+      background-color: var(--html-orange) !important;
+      color: #ffffff !important;
+    }
+
+    .btn-html {
+      background-color: var(--html-orange);
+      border-color: var(--html-orange);
+      color: #ffffff;
+    }
+
+    .btn-html:hover, .btn-html:focus {
+      background-color: #c9411b;
+      border-color: #c9411b;
+      color: #ffffff;
+    }
+
+    /* Bloques de código fuente estilizados */
     .code-wrapper {
       background-color: var(--code-bg);
       color: #cdd6f4;
@@ -108,83 +130,72 @@
     }
 
     /* Colores de sintaxis HTML */
-    .tag { color: #f38ba8; font-weight: 500; }
-    .attr { color: #fab387; }
-    .val { color: #a6e3a1; }
-    .cmt { color: #6c7086; font-style: italic; }
+    .tag { color: #f38ba8; }       /* <etiqueta> */
+    .attr { color: #fab387; }      /* atributo= */
+    .val { color: #a6e3a1; }       /* "valor" */
+    .cmt { color: #6c7086; font-style: italic; } /* <!-- comentario --> */
 
-    /* Tarjetas de laboratorio */
+    /* Anatomía visual de etiqueta en el Hero */
+    .anatomy-part {
+      border-radius: 0.5rem;
+      padding: 0.45rem 0.65rem;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.88rem;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    /* Tarjetas de laboratorio interactivo */
     .lab-card {
-      border: 2px solid rgba(227, 79, 38, 0.28);
+      border: 2px solid rgba(227, 79, 38, 0.25);
       border-radius: 1rem;
     }
 
     .lab-header {
-      background: linear-gradient(90deg, rgba(227, 79, 38, 0.12), rgba(253, 126, 20, 0.03));
+      background: linear-gradient(90deg, rgba(227, 79, 38, 0.12), rgba(227, 79, 38, 0.03));
       border-bottom: 1px solid var(--bs-border-color);
       border-top-left-radius: 0.9rem;
       border-top-right-radius: 0.9rem;
     }
 
+    /* Caja de vista previa renderizada en vivo */
+    .live-preview-box {
+      border: 2px dashed var(--bs-border-color);
+      border-radius: 0.75rem;
+      padding: 1.15rem;
+      min-height: 110px;
+      background-color: var(--bs-body-bg);
+      transition: all 0.2s ease;
+    }
+
+    /* Bloques de Rayos X Semánticos (Módulo 4) */
+    .xray-block {
+      cursor: pointer;
+      border-radius: 0.5rem;
+      padding: 0.6rem 0.85rem;
+      border: 2px solid transparent;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+
+    .xray-block:hover, .xray-block.active-xray {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+      border-color: var(--bs-body-color);
+    }
+
+    /* Número de módulo */
     .module-number {
-      width: 42px;
-      height: 42px;
+      width: 44px;
+      height: 44px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       border-radius: 0.75rem;
       font-weight: 700;
       font-size: 1.15rem;
-      background: linear-gradient(135deg, var(--html-orange), var(--html-orange-light));
-      color: #fff;
+      flex-shrink: 0;
     }
 
-    /* Lienzo de vista previa del navegador */
-    .browser-preview {
-      border: 1px solid var(--bs-border-color);
-      border-radius: 0.75rem;
-      background-color: var(--bs-body-bg);
-      padding: 1rem;
-      min-height: 110px;
-    }
-
-    /* Estilos específicos para Rayos X Semánticos (Módulo 4) */
-    .xray-zone {
-      border: 2px solid var(--bs-border-color);
-      border-radius: 0.5rem;
-      padding: 0.6rem 0.75rem;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      position: relative;
-    }
-
-    .xray-zone:hover, .xray-zone.selected-zone {
-      border-color: var(--html-orange);
-      background-color: rgba(227, 79, 38, 0.12);
-      transform: translateY(-1px);
-    }
-
-    .xray-active .xray-zone {
-      border-style: dashed;
-      border-width: 2px;
-    }
-
-    .xray-tag-pill {
-      display: none;
-      font-family: 'Fira Code', monospace;
-      font-size: 0.72rem;
-      background-color: var(--html-orange);
-      color: #fff;
-      padding: 0.1rem 0.45rem;
-      border-radius: 0.25rem;
-      margin-bottom: 0.25rem;
-    }
-
-    .xray-active .xray-tag-pill {
-      display: inline-block;
-    }
-
-    /* Toast container */
+    /* Notificaciones Toast */
     #toast-container {
       position: fixed;
       bottom: 1.25rem;
@@ -195,17 +206,19 @@
 </head>
 <body data-bs-spy="scroll" data-bs-target="#mainNavbar" data-bs-offset="100" tabindex="0">
 
-  <!-- Barra de Navegación Fija -->
+  <!-- ===================================================================== -->
+  <!-- BARRA DE NAVEGACIÓN FIJA SUPERIOR                                     -->
+  <!-- ===================================================================== -->
   <nav id="mainNavbar" class="navbar navbar-expand-lg sticky-top bg-body-tertiary border-bottom shadow-sm">
     <div class="container">
       <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="#inicio">
-        <span class="html-badge">HTML5</span>
-        <span>Academia<span style="color: var(--html-orange);">Web</span></span>
+        <span class="html-badge"><i class="bi bi-filetype-html me-1"></i>HTML5</span>
+        <span>Academia<span class="text-html">Web</span></span>
       </a>
 
-      <!-- Controles móviles: tema claro/oscuro y botón hamburguesa -->
+      <!-- Controles móviles: tema claro/oscuro y botón menú -->
       <div class="d-flex align-items-center gap-2 order-lg-3">
-        <button id="themeToggleBtn" class="btn btn-outline-secondary btn-sm rounded-pill px-3 d-flex align-items-center gap-1" type="button" aria-label="Cambiar tema claro u oscuro">
+        <button id="themeToggleBtn" class="btn btn-outline-secondary btn-sm rounded-pill px-3 d-flex align-items-center gap-1" type="button" aria-label="Cambiar entre modo claro y oscuro">
           <i id="themeIcon" class="bi bi-moon-stars-fill"></i>
           <span id="themeLabel" class="d-none d-sm-inline">Oscuro</span>
         </button>
@@ -214,214 +227,223 @@
         </button>
       </div>
 
-      <!-- Enlaces a los 6 módulos y evaluación -->
+      <!-- Enlaces de navegación hacia los 6 módulos y el Quiz -->
       <div class="collapse navbar-collapse order-lg-2" id="navbarNavContent">
         <ul class="navbar-nav mx-auto mb-2 mb-lg-0 small fw-medium">
-          <li class="nav-item"><a class="nav-link" href="#modulo-1">1. Estructura</a></li>
+          <li class="nav-item"><a class="nav-link" href="#modulo-1">1. Anatomía</a></li>
           <li class="nav-item"><a class="nav-link" href="#modulo-2">2. Texto y Listas</a></li>
           <li class="nav-item"><a class="nav-link" href="#modulo-3">3. Multimedia</a></li>
           <li class="nav-item"><a class="nav-link" href="#modulo-4">4. Semántica</a></li>
           <li class="nav-item"><a class="nav-link" href="#modulo-5">5. Tablas</a></li>
           <li class="nav-item"><a class="nav-link" href="#modulo-6">6. Formularios</a></li>
-          <li class="nav-item"><a class="nav-link fw-semibold" style="color: var(--html-orange);" href="#evaluacion-final"><i class="bi bi-award me-1"></i>Quiz Final</a></li>
+          <li class="nav-item"><a class="nav-link text-html fw-semibold" href="#evaluacion-final"><i class="bi bi-award me-1"></i>Quiz Final</a></li>
         </ul>
       </div>
     </div>
   </nav>
 
-  <!-- Barra de progreso de lectura -->
-  <div id="reading-progress-container" role="progressbar" aria-label="Progreso del curso HTML5" aria-valuemin="0" aria-valuemax="100">
+  <!-- Barra de progreso de lectura en tiempo real -->
+  <div id="reading-progress-container" role="progressbar" aria-label="Progreso de lectura del curso" aria-valuemin="0" aria-valuemax="100">
     <div id="reading-progress-bar"></div>
   </div>
 
-  <!-- Hero Section -->
+  <!-- ===================================================================== -->
+  <!-- HERO SECTION                                                          -->
+  <!-- ===================================================================== -->
   <header id="inicio" class="hero-gradient py-5">
     <div class="container py-lg-4">
       <div class="row align-items-center g-5">
-        <div class="col-lg-7">
-          <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill bg-warning-subtle text-warning-emphasis border border-warning-subtle mb-3 small fw-semibold">
-            <i class="bi bi-filetype-html"></i> Curso Interactivo 100% Práctico • Estándar W3C
+        <div class="col-lg-6">
+          <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill bg-danger-subtle text-danger-emphasis border border-danger-subtle mb-3 small fw-semibold">
+            <i class="bi bi-code-slash"></i> Curso Práctico de Desarrollo Web • Desde Cero
           </div>
           <h1 class="display-5 fw-extrabold tracking-tight mb-3">
-            Domina <span style="color: var(--html-orange);">HTML5</span>: El Esqueleto Semántico de la Web
+            Domina <span class="text-html">HTML5</span> y construye la estructura de la Web
           </h1>
           <p class="lead text-body-secondary mb-4">
-            Antes de diseñar con CSS o programar lógica con JavaScript, toda página web nace con HTML5. Aprende cómo los navegadores leen etiquetas, cómo estructurar contenido accesible y cómo crear formularios inteligentes sin una sola línea de JS.
+            HTML5 es el <strong>esqueleto fundamental</strong> de toda página y aplicación web. Aprende cómo los navegadores interpretan las etiquetas, estructura contenido accesible y experimenta en 6 laboratorios interactivos en vivo.
           </p>
           <div class="d-flex flex-wrap gap-3">
-            <a href="#modulo-1" class="btn btn-lg rounded-pill px-4 text-white shadow-sm" style="background-color: var(--html-orange);">
-              <i class="bi bi-play-circle-fill me-2"></i>Comenzar el Curso
+            <a href="#modulo-1" class="btn btn-html btn-lg rounded-pill px-4 shadow-sm">
+              <i class="bi bi-play-circle-fill me-2"></i>Empezar el Curso
             </a>
-            <a href="#evaluacion-final" class="btn btn-outline-secondary btn-lg rounded-pill px-4">
-              <i class="bi bi-check2-square me-2"></i>Ir al Quiz Final
+            <a href="#modulo-4" class="btn btn-outline-secondary btn-lg rounded-pill px-4">
+              <i class="bi bi-layers-half me-2"></i>Ir a Practicar
             </a>
           </div>
 
-          <!-- Pilar de la web -->
+          <!-- Métricas del curso -->
           <div class="row row-cols-3 g-3 mt-4 pt-3 border-top">
             <div>
-              <div class="h5 fw-bold mb-0" style="color: var(--html-orange);"><i class="bi bi-diagram-3 me-1"></i>HTML5</div>
-              <small class="text-body-secondary">Estructura y significado</small>
+              <div class="h4 fw-bold mb-0 text-html">6 Módulos</div>
+              <small class="text-body-secondary">De etiquetas a formularios</small>
             </div>
             <div>
-              <div class="h5 fw-bold mb-0 text-primary"><i class="bi bi-palette me-1"></i>CSS3</div>
-              <small class="text-body-secondary">Estilo visual y diseño</small>
+              <div class="h4 fw-bold mb-0 text-primary">6 Labs Vivos</div>
+              <small class="text-body-secondary">Renderizado en tiempo real</small>
             </div>
             <div>
-              <div class="h5 fw-bold mb-0 text-warning"><i class="bi bi-lightning-charge me-1"></i>JavaScript</div>
-              <small class="text-body-secondary">Interactividad y lógica</small>
+              <div class="h4 fw-bold mb-0 text-success">Accesible</div>
+              <small class="text-body-secondary">Enfoque semántico y SEO</small>
             </div>
           </div>
         </div>
 
-        <!-- Ejemplo visual en Hero -->
-        <div class="col-lg-5">
+        <!-- Desglose Visual de Anatomía de una Etiqueta HTML -->
+        <div class="col-lg-6">
           <div class="code-wrapper">
             <div class="code-header">
               <div class="code-dots">
                 <span style="background:#ff5f56"></span>
                 <span style="background:#ffbd2e"></span>
                 <span style="background:#27c93f"></span>
-                <strong class="ms-2">index.html</strong>
+                <strong class="ms-2">Anatomía de un Elemento HTML5</strong>
               </div>
-              <span class="badge text-bg-danger">HTML5</span>
+              <span class="badge bg-html">Elemento Completo</span>
             </div>
-            <pre class="code-body"><code><span class="cmt">&lt;!-- Documento HTML5 válido y moderno --&gt;</span>
-<span class="tag">&lt;!DOCTYPE html&gt;</span>
-<span class="tag">&lt;html</span> <span class="attr">lang</span>=<span class="val">"es"</span><span class="tag">&gt;</span>
-  <span class="tag">&lt;head&gt;</span>
-    <span class="tag">&lt;meta</span> <span class="attr">charset</span>=<span class="val">"UTF-8"</span> <span class="tag">/&gt;</span>
-    <span class="tag">&lt;title&gt;</span>Mi Primera Web<span class="tag">&lt;/title&gt;</span>
-  <span class="tag">&lt;/head&gt;</span>
-  <span class="tag">&lt;body&gt;</span>
-    <span class="tag">&lt;main&gt;</span>
-      <span class="tag">&lt;h1&gt;</span>¡Hola, Internet!<span class="tag">&lt;/h1&gt;</span>
-      <span class="tag">&lt;p&gt;</span>Construido con HTML5 semántico.<span class="tag">&lt;/p&gt;</span>
-    <span class="tag">&lt;/main&gt;</span>
-  <span class="tag">&lt;/body&gt;</span>
-<span class="tag">&lt;/html&gt;</span></code></pre>
+            <div class="p-4">
+              <!-- Representación visual desglosada -->
+              <div class="d-flex flex-wrap align-items-center justify-content-center gap-2 text-center mb-4">
+                <div class="anatomy-part bg-danger bg-opacity-25 text-danger-emphasis border-danger">
+                  <div class="fw-bold text-white">&lt;a</div>
+                  <small class="d-block text-light opacity-75" style="font-size: 0.7rem;">Apertura</small>
+                </div>
+                <div class="anatomy-part bg-warning bg-opacity-25 border-warning">
+                  <div class="fw-bold text-warning">href</div>
+                  <small class="d-block text-light opacity-75" style="font-size: 0.7rem;">Atributo</small>
+                </div>
+                <div class="anatomy-part bg-success bg-opacity-25 border-success">
+                  <div class="fw-bold text-success">="https://web.dev"&gt;</div>
+                  <small class="d-block text-light opacity-75" style="font-size: 0.7rem;">Valor</small>
+                </div>
+                <div class="anatomy-part bg-info bg-opacity-25 border-info">
+                  <div class="fw-bold text-info">Aprender HTML5</div>
+                  <small class="d-block text-light opacity-75" style="font-size: 0.7rem;">Contenido</small>
+                </div>
+                <div class="anatomy-part bg-danger bg-opacity-25 border-danger">
+                  <div class="fw-bold text-white">&lt;/a&gt;</div>
+                  <small class="d-block text-light opacity-75" style="font-size: 0.7rem;">Cierre</small>
+                </div>
+              </div>
+
+              <div class="p-3 rounded-3 bg-dark border border-secondary border-opacity-25 small text-light">
+                <div class="fw-semibold text-warning mb-1"><i class="bi bi-info-circle me-1"></i>¿Cómo funciona?</div>
+                <p class="mb-0 opacity-75">
+                  Las <strong>etiquetas</strong> envuelven el contenido para darle significado. Los <strong>atributos</strong> van dentro de la etiqueta de apertura y configuran comportamiento adicional (como el destino de un enlace o la ruta de una imagen).
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </header>
 
-  <!-- Contenido Principal -->
+  <!-- ===================================================================== -->
+  <!-- CONTENIDO PRINCIPAL DEL CURSO (6 MÓDULOS + QUIZ FINAL)                -->
+  <!-- ===================================================================== -->
   <main class="container my-5">
 
     <!-- =================================================================== -->
-    <!-- MÓDULO 1: ANATOMÍA DE UNA ETIQUETA Y ESTRUCTURA BASE                -->
+    <!-- MÓDULO 1: ANATOMÍA DE HTML5 Y ESTRUCTURA BÁSICA                     -->
     <!-- =================================================================== -->
     <section id="modulo-1" class="mb-5 pb-4 border-bottom">
       <div class="d-flex align-items-center gap-3 mb-4">
-        <span class="module-number shadow-sm">1</span>
+        <span class="module-number bg-html shadow-sm">1</span>
         <div>
-          <span class="text-uppercase fw-bold small" style="color: var(--html-orange);">Módulo 01 • Los Cimientos</span>
-          <h2 class="h3 fw-bold mb-0">Anatomía de una Etiqueta y Estructura Base</h2>
+          <span class="text-uppercase text-html fw-bold small">Módulo 01 • Cimientos</span>
+          <h2 class="h3 fw-bold mb-0">Anatomía de HTML5 y Estructura Básica</h2>
         </div>
       </div>
 
       <div class="row g-4">
         <div class="col-lg-6">
           <p>
-            <strong>HTML (HyperText Markup Language)</strong> no es un lenguaje de programación, sino un <strong>lenguaje de marcado</strong>. Utiliza <em>etiquetas</em> encerradas entre corchetes angulares (<code>&lt; &gt;</code>) para indicarle al navegador qué función cumple cada pieza de contenido.
+            <strong>HTML5</strong> (<em>HyperText Markup Language</em>, versión 5) no es un lenguaje de programación con lógica matemática, sino un <strong>lenguaje de marcado</strong>. Su misión es estructurar y dar significado a los textos, imágenes y controles de una página.
           </p>
-
-          <!-- Diagrama de anatomía -->
-          <div class="p-3 rounded-3 border bg-body-tertiary mb-3 text-center">
-            <div class="small text-body-secondary mb-2 fw-semibold">Anatomía de un Elemento HTML:</div>
-            <div class="font-monospace fs-6 d-flex flex-wrap justify-content-center align-items-center gap-1">
-              <span class="badge text-bg-danger p-2" title="Etiqueta de apertura">&lt;a</span>
-              <span class="badge text-bg-warning text-dark p-2" title="Atributo y valor">href="https://..."</span>
-              <span class="badge text-bg-danger p-2">&gt;</span>
-              <span class="badge text-bg-secondary p-2" title="Contenido visible">Visitar sitio</span>
-              <span class="badge text-bg-danger p-2" title="Etiqueta de cierre">&lt;/a&gt;</span>
-            </div>
-            <div class="small text-body-secondary mt-2">
-              <em>Nota:</em> Algunas etiquetas son vacías (no tienen cierre ni texto interno), como <code>&lt;img&gt;</code>, <code>&lt;br&gt;</code> o <code>&lt;input&gt;</code>.
-            </div>
-          </div>
 
           <ul class="list-group list-group-flush rounded-3 border mb-3 small">
             <li class="list-group-item">
-              <strong><code>&lt;!DOCTYPE html&gt;</code>:</strong> Activa el modo estándar HTML5 en todos los navegadores modernos.
+              <code>&lt;!DOCTYPE html&gt;</code> — Le indica al navegador que el documento usa el estándar moderno HTML5.
             </li>
             <li class="list-group-item">
-              <strong><code>&lt;head&gt;</code> (El Cerebro):</strong> Contiene metadatos invisibles para el usuario: codificación UTF-8, título de la pestaña, descripción SEO y enlaces a CSS.
+              <code>&lt;html lang="es"&gt;</code> — La raíz que envuelve toda la página y declara el idioma principal.
             </li>
             <li class="list-group-item">
-              <strong><code>&lt;body&gt;</code> (El Cuerpo):</strong> Contiene absolutamente todo lo que el usuario ve e interactúa en pantalla.
+              <code>&lt;head&gt;</code> — El "cerebro invisible": contiene metadatos (UTF-8, viewport móvil), el título de la pestaña y enlaces a CSS.
+            </li>
+            <li class="list-group-item">
+              <code>&lt;body&gt;</code> — Todo lo visible en pantalla: títulos, párrafos, botones, imágenes y videos.
             </li>
           </ul>
 
           <div class="code-wrapper">
             <div class="code-header">
-              <span><i class="bi bi-filetype-html me-1 text-danger"></i> estructura_base.html</span>
-              <button class="btn btn-sm btn-outline-light py-0 px-2 copy-btn" data-target="code-html-m1">
+              <span><i class="bi bi-filetype-html me-1 text-warning"></i> index.html (Plantilla Base)</span>
+              <button class="btn btn-sm btn-outline-light py-0 px-2 copy-btn" data-target="code-m1">
                 <i class="bi bi-clipboard me-1"></i>Copiar código
               </button>
             </div>
-            <pre class="code-body" id="code-html-m1"><code><span class="tag">&lt;!DOCTYPE html&gt;</span>
+            <pre class="code-body" id="code-m1"><code><span class="cmt">&lt;!-- Declaración estándar HTML5 --&gt;</span>
+<span class="tag">&lt;!DOCTYPE html&gt;</span>
 <span class="tag">&lt;html</span> <span class="attr">lang</span>=<span class="val">"es"</span><span class="tag">&gt;</span>
   <span class="tag">&lt;head&gt;</span>
     <span class="tag">&lt;meta</span> <span class="attr">charset</span>=<span class="val">"UTF-8"</span> <span class="tag">/&gt;</span>
     <span class="tag">&lt;meta</span> <span class="attr">name</span>=<span class="val">"viewport"</span> <span class="attr">content</span>=<span class="val">"width=device-width, initial-scale=1.0"</span> <span class="tag">/&gt;</span>
-    <span class="tag">&lt;title&gt;</span>Título de la pestaña<span class="tag">&lt;/title&gt;</span>
+    <span class="tag">&lt;title&gt;</span>Mi Primera Página Web<span class="tag">&lt;/title&gt;</span>
   <span class="tag">&lt;/head&gt;</span>
   <span class="tag">&lt;body&gt;</span>
-    <span class="cmt">&lt;!-- Contenido visible aquí --&gt;</span>
+    <span class="tag">&lt;h1&gt;</span>¡Hola, Mundo Web!<span class="tag">&lt;/h1&gt;</span>
+    <span class="tag">&lt;p&gt;</span>Este párrafo es visible para el usuario.<span class="tag">&lt;/p&gt;</span>
   <span class="tag">&lt;/body&gt;</span>
 <span class="tag">&lt;/html&gt;</span></code></pre>
           </div>
         </div>
 
-        <!-- Laboratorio 1: Constructor de Etiquetas -->
+        <!-- Laboratorio Interactivo Módulo 1: Constructor de Etiquetas -->
         <div class="col-lg-6">
           <div class="card lab-card h-100 shadow-sm">
             <div class="card-header lab-header py-3">
-              <h5 class="card-title mb-0 fw-bold" style="color: var(--html-orange);">
+              <h5 class="card-title mb-0 fw-bold text-html">
                 <i class="bi bi-hammer me-2"></i>Lab 1: Constructor de Etiquetas en Vivo
               </h5>
-              <small class="text-body-secondary">Elige una etiqueta, edita su contenido y atributo para ver su código y renderizado.</small>
+              <small class="text-body-secondary">Elige una etiqueta, edita su contenido y atributos, y observa cómo la interpreta el navegador.</small>
             </div>
             <div class="card-body d-flex flex-column justify-content-between">
               <div>
                 <div class="row g-2 mb-3">
                   <div class="col-sm-5">
                     <label for="m1TagSelect" class="form-label small fw-semibold">Etiqueta HTML:</label>
-                    <select id="m1TagSelect" class="form-select font-monospace">
-                      <option value="h1">&lt;h1&gt; (Título)</option>
-                      <option value="p" selected>&lt;p&gt; (Párrafo)</option>
-                      <option value="a">&lt;a&gt; (Enlace)</option>
-                      <option value="button">&lt;button&gt; (Botón)</option>
-                      <option value="img">&lt;img&gt; (Imagen vacía)</option>
+                    <select id="m1TagSelect" class="form-select form-select-sm">
+                      <option value="h1">&lt;h1&gt; Título Principal</option>
+                      <option value="p">&lt;p&gt; Párrafo de texto</option>
+                      <option value="a">&lt;a&gt; Enlace (Hipervínculo)</option>
+                      <option value="button">&lt;button&gt; Botón interactivo</option>
+                      <option value="mark">&lt;mark&gt; Texto resaltado</option>
                     </select>
                   </div>
                   <div class="col-sm-7">
-                    <label for="m1AttrInput" id="m1AttrLabel" class="form-label small fw-semibold">Atributo (title):</label>
-                    <input type="text" id="m1AttrInput" class="form-control font-monospace" value="Texto descriptivo" />
+                    <label for="m1ContentInput" class="form-label small fw-semibold">Contenido interno:</label>
+                    <input type="text" id="m1ContentInput" class="form-control form-control-sm" value="Bienvenidos a mi sitio web" />
                   </div>
                 </div>
 
-                <div class="mb-3" id="m1ContentGroup">
-                  <label for="m1ContentInput" class="form-label small fw-semibold">Contenido interno:</label>
-                  <input type="text" id="m1ContentInput" class="form-control" value="Hola, soy un párrafo creado con HTML5." />
-                </div>
-
-                <div class="mb-3">
-                  <span class="small fw-semibold text-body-secondary d-block mb-1">Código HTML generado:</span>
-                  <div class="p-2 rounded bg-dark text-light font-monospace small" id="m1GeneratedCode">
-                    &lt;p title="Texto descriptivo"&gt;Hola, soy un párrafo creado con HTML5.&lt;/p&gt;
-                  </div>
+                <div class="mb-3" id="m1AttrWrapper">
+                  <label for="m1AttrInput" id="m1AttrLabel" class="form-label small fw-semibold">Atributo adicional (ej. <code>title="..."</code>):</label>
+                  <input type="text" id="m1AttrInput" class="form-control form-control-sm font-monospace" value='title="Encabezado principal"' />
                 </div>
               </div>
 
+              <!-- Código resultante y Vista Renderizada -->
               <div>
-                <span class="small fw-semibold text-body-secondary d-block mb-1">
-                  <i class="bi bi-window me-1"></i>Cómo lo renderiza el navegador:
-                </span>
-                <div id="m1BrowserRender" class="browser-preview d-flex align-items-center justify-content-center">
-                  <p title="Texto descriptivo" class="mb-0">Hola, soy un párrafo creado con HTML5.</p>
+                <label class="small fw-semibold text-body-secondary mb-1">1. Código fuente HTML generado:</label>
+                <div class="p-2 rounded bg-dark text-warning font-monospace small mb-3 text-break" id="m1GeneratedCode">
+                  &lt;h1 title="Encabezado principal"&gt;Bienvenidos a mi sitio web&lt;/h1&gt;
+                </div>
+
+                <label class="small fw-semibold text-body-secondary mb-1">2. Resultado renderizado por el navegador:</label>
+                <div id="m1LiveRender" class="live-preview-box d-flex align-items-center justify-content-center text-center">
+                  <h1 class="h3 mb-0" title="Encabezado principal">Bienvenidos a mi sitio web</h1>
                 </div>
               </div>
             </div>
@@ -431,112 +453,102 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- MÓDULO 2: TEXTO, JERARQUÍA Y LISTAS                                 -->
+    <!-- MÓDULO 2: TEXTO, ENCABEZADOS Y LISTAS                               -->
     <!-- =================================================================== -->
     <section id="modulo-2" class="mb-5 pb-4 border-bottom">
       <div class="d-flex align-items-center gap-3 mb-4">
-        <span class="module-number shadow-sm">2</span>
+        <span class="module-number bg-html shadow-sm">2</span>
         <div>
-          <span class="text-uppercase fw-bold small" style="color: var(--html-orange);">Módulo 02 • Tipografía Semántica</span>
-          <h2 class="h3 fw-bold mb-0">Texto, Jerarquía de Encabezados y Listas</h2>
+          <span class="text-uppercase text-html fw-bold small">Módulo 02 • Tipografía y Jerarquía</span>
+          <h2 class="h3 fw-bold mb-0">Texto, Encabezados y Listas</h2>
         </div>
       </div>
 
       <div class="row g-4">
         <div class="col-lg-6">
           <p>
-            Los encabezados van desde <code>&lt;h1&gt;</code> (el tema principal de toda la página, idealmente solo uno por documento) hasta <code>&lt;h6&gt;</code>. <strong>Nunca elijas un encabezado por su tamaño visual</strong>; úsalo para marcar la importancia jerárquica para buscadores (Google) y lectores de pantalla.
+            Los encabezados van desde <code>&lt;h1&gt;</code> (el título más importante de toda la página, idealmente solo uno por vista) hasta <code>&lt;h6&gt;</code>. No se usan solo para cambiar el tamaño de letra, sino para crear un <strong>índice jerárquico</strong> que Google y los lectores de pantalla comprenden.
           </p>
 
           <div class="row g-2 mb-3 small">
             <div class="col-sm-6">
-              <div class="p-2 border rounded bg-body-tertiary h-100">
-                <strong>Énfasis semántico:</strong><br />
-                <code>&lt;strong&gt;</code> Importancia crítica<br />
-                <code>&lt;em&gt;</code> Énfasis de entonación<br />
-                <code>&lt;mark&gt;</code> Texto resaltado
+              <div class="p-3 border rounded-3 bg-body-tertiary h-100">
+                <h6 class="fw-bold mb-1"><i class="bi bi-type-bold text-html me-1"></i>Énfasis Semántico</h6>
+                <p class="mb-0">Usa <code>&lt;strong&gt;</code> para importancia fuerte (negrita) y <code>&lt;em&gt;</code> para énfasis de entonación (cursiva).</p>
               </div>
             </div>
             <div class="col-sm-6">
-              <div class="p-2 border rounded bg-body-tertiary h-100">
-                <strong>Tres tipos de listas:</strong><br />
-                <code>&lt;ul&gt;</code> Sin orden (viñetas)<br />
-                <code>&lt;ol&gt;</code> Ordenada (pasos 1, 2, 3)<br />
-                <code>&lt;dl&gt;</code> Definiciones (glosario)
+              <div class="p-3 border rounded-3 bg-body-tertiary h-100">
+                <h6 class="fw-bold mb-1"><i class="bi bi-list-ol text-primary me-1"></i>Listas Estructuradas</h6>
+                <p class="mb-0"><code>&lt;ul&gt;</code> crea listas con viñetas (sin orden) y <code>&lt;ol&gt;</code> crea listas numeradas (pasos secuenciales). Cada ítem usa <code>&lt;li&gt;</code>.</p>
               </div>
             </div>
           </div>
 
           <div class="code-wrapper">
             <div class="code-header">
-              <span><i class="bi bi-filetype-html me-1 text-danger"></i> texto_listas.html</span>
-              <button class="btn btn-sm btn-outline-light py-0 px-2 copy-btn" data-target="code-html-m2">
+              <span><i class="bi bi-filetype-html me-1 text-warning"></i> articulo_y_listas.html</span>
+              <button class="btn btn-sm btn-outline-light py-0 px-2 copy-btn" data-target="code-m2">
                 <i class="bi bi-clipboard me-1"></i>Copiar código
               </button>
             </div>
-            <pre class="code-body" id="code-html-m2"><code><span class="tag">&lt;h1&gt;</span>Guía de Café de Especialidad<span class="tag">&lt;/h1&gt;</span>
-<span class="tag">&lt;p&gt;</span>El agua debe estar <span class="tag">&lt;strong&gt;</span>caliente pero no hirviendo<span class="tag">&lt;/strong&gt;</span>.<span class="tag">&lt;/p&gt;</span>
+            <pre class="code-body" id="code-m2"><code><span class="tag">&lt;h1&gt;</span>Guía para aprender Desarrollo Web<span class="tag">&lt;/h1&gt;</span>
+<span class="tag">&lt;p&gt;</span>Dominar <span class="tag">&lt;strong&gt;</span>HTML5<span class="tag">&lt;/strong&gt;</span> es el <span class="tag">&lt;em&gt;</span>primer paso esencial<span class="tag">&lt;/em&gt;</span>.<span class="tag">&lt;/p&gt;</span>
 
-<span class="tag">&lt;h2&gt;</span>Pasos de preparación<span class="tag">&lt;/h2&gt;</span>
+<span class="tag">&lt;h2&gt;</span>Pasos recomendados:<span class="tag">&lt;/h2&gt;</span>
 <span class="tag">&lt;ol&gt;</span>
-  <span class="tag">&lt;li&gt;</span>Moler 15g de café fresco.<span class="tag">&lt;/li&gt;</span>
-  <span class="tag">&lt;li&gt;</span>Verter agua a 92°C lentamente.<span class="tag">&lt;/li&gt;</span>
+  <span class="tag">&lt;li&gt;</span>Aprender estructura HTML5<span class="tag">&lt;/li&gt;</span>
+  <span class="tag">&lt;li&gt;</span>Dar diseño con CSS3 y Bootstrap<span class="tag">&lt;/li&gt;</span>
+  <span class="tag">&lt;li&gt;</span>Agregar interactividad con JavaScript<span class="tag">&lt;/li&gt;</span>
 <span class="tag">&lt;/ol&gt;</span></code></pre>
           </div>
         </div>
 
-        <!-- Laboratorio 2: Editor de Artículo -->
+        <!-- Laboratorio Interactivo Módulo 2: Editor de Artículo en Vivo -->
         <div class="col-lg-6">
           <div class="card lab-card h-100 shadow-sm">
             <div class="card-header lab-header py-3">
-              <h5 class="card-title mb-0 fw-bold" style="color: var(--html-orange);">
-                <i class="bi bi-newspaper me-2"></i>Lab 2: Editor de Artículo Semántico
+              <h5 class="card-title mb-0 fw-bold text-html">
+                <i class="bi bi-file-earmark-richtext-fill me-2"></i>Lab 2: Editor de Artículo en Vivo
               </h5>
-              <small class="text-body-secondary">Configura la jerarquía y el tipo de lista para armar una mini noticia en vivo.</small>
+              <small class="text-body-secondary">Cambia la jerarquía del título, convierte la lista entre <code>&lt;ul&gt;</code> y <code>&lt;ol&gt;</code> y observa el código resultante.</small>
             </div>
             <div class="card-body d-flex flex-column justify-content-between">
               <div>
-                <div class="row g-2 mb-2">
-                  <div class="col-sm-4">
-                    <label for="m2HeadingLevel" class="form-label small fw-semibold mb-1">Nivel título:</label>
-                    <select id="m2HeadingLevel" class="form-select form-select-sm">
-                      <option value="h1">&lt;h1&gt; Principal</option>
-                      <option value="h2" selected>&lt;h2&gt; Subtítulo</option>
-                      <option value="h3">&lt;h3&gt; Sección</option>
-                    </select>
+                <div class="d-flex flex-wrap gap-2 mb-3">
+                  <!-- Selector de nivel de encabezado -->
+                  <div class="btn-group btn-group-sm" role="group" aria-label="Nivel de encabezado">
+                    <button type="button" class="btn btn-outline-primary m2-heading-btn active" data-level="h1">&lt;h1&gt;</button>
+                    <button type="button" class="btn btn-outline-primary m2-heading-btn" data-level="h2">&lt;h2&gt;</button>
+                    <button type="button" class="btn btn-outline-primary m2-heading-btn" data-level="h3">&lt;h3&gt;</button>
                   </div>
-                  <div class="col-sm-8">
-                    <label for="m2TitleText" class="form-label small fw-semibold mb-1">Texto del encabezado:</label>
-                    <input type="text" id="m2TitleText" class="form-control form-control-sm" value="Novedades de HTML5 en la Web" />
-                  </div>
+
+                  <!-- Botón alternar tipo de lista -->
+                  <button type="button" id="m2ToggleListBtn" class="btn btn-sm btn-outline-success">
+                    <i class="bi bi-arrow-left-right me-1"></i>Cambiar a &lt;ol&gt; (Numerada)
+                  </button>
+
+                  <!-- Botón negrita semántica -->
+                  <button type="button" id="m2ToggleStrongBtn" class="btn btn-sm btn-outline-warning">
+                    <i class="bi bi-type-bold me-1"></i>Énfasis &lt;strong&gt;: ON
+                  </button>
                 </div>
 
-                <div class="row g-2 mb-3">
-                  <div class="col-sm-4">
-                    <label for="m2ListType" class="form-label small fw-semibold mb-1">Tipo de lista:</label>
-                    <select id="m2ListType" class="form-select form-select-sm">
-                      <option value="ul">&lt;ul&gt; Viñetas</option>
-                      <option value="ol">&lt;ol&gt; Numerada</option>
-                    </select>
-                  </div>
-                  <div class="col-sm-8">
-                    <label for="m2ItemsInput" class="form-label small fw-semibold mb-1">Ítems (separados por coma):</label>
-                    <input type="text" id="m2ItemsInput" class="form-control form-control-sm" value="Audio nativo, Video sin plugins, Semántica clara" />
-                  </div>
+                <!-- Vista previa renderizada -->
+                <div id="m2ArticlePreview" class="live-preview-box mb-3">
+                  <h1 class="h3 fw-bold">Receta de Café Perfecto</h1>
+                  <p class="mb-2">Para preparar una taza inolvidable necesitas <strong>granos recién molidos</strong> y agua filtrada.</p>
+                  <ul class="mb-0">
+                    <li>Calentar el agua a 92°C</li>
+                    <li>Moler el café al instante</li>
+                    <li>Servir y disfrutar</li>
+                  </ul>
                 </div>
               </div>
 
               <div>
-                <span class="small fw-semibold text-body-secondary d-block mb-1">Vista previa del artículo estructurado:</span>
-                <div id="m2ArticlePreview" class="browser-preview">
-                  <h2 class="h4 fw-bold">Novedades de HTML5 en la Web</h2>
-                  <p class="small mb-2">Este bloque utiliza <strong>etiquetas semánticas</strong> y <em>jerarquía clara</em>:</p>
-                  <ul class="mb-0 small">
-                    <li>Audio nativo</li>
-                    <li>Video sin plugins</li>
-                    <li>Semántica clara</li>
-                  </ul>
-                </div>
+                <label class="small fw-semibold text-body-secondary mb-1">Código HTML generado automáticamente:</label>
+                <pre id="m2HtmlSourceOutput" class="p-2 rounded bg-dark text-info font-monospace small mb-0" style="white-space: pre-wrap;"></pre>
               </div>
             </div>
           </div>
@@ -545,100 +557,114 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- MÓDULO 3: ENLACES, RUTAS E INSERCIÓN MULTIMEDIA                     -->
+    <!-- MÓDULO 3: ENLACES, IMÁGENES Y MULTIMEDIA                            -->
     <!-- =================================================================== -->
     <section id="modulo-3" class="mb-5 pb-4 border-bottom">
       <div class="d-flex align-items-center gap-3 mb-4">
-        <span class="module-number shadow-sm">3</span>
+        <span class="module-number bg-html shadow-sm">3</span>
         <div>
-          <span class="text-uppercase fw-bold small" style="color: var(--html-orange);">Módulo 03 • Conectividad y Medios</span>
-          <h2 class="h3 fw-bold mb-0">Enlaces, Rutas e Inserción Multimedia</h2>
+          <span class="text-uppercase text-html fw-bold small">Módulo 03 • Recursos Externos y Accesibilidad</span>
+          <h2 class="h3 fw-bold mb-0">Enlaces, Imágenes y Multimedia</h2>
         </div>
       </div>
 
       <div class="row g-4">
         <div class="col-lg-6">
           <p>
-            La "H" de HTML significa <strong>Hipertexto</strong>: la capacidad de conectar documentos entre sí mediante la etiqueta <code>&lt;a&gt;</code> (Anchor).
+            La web es una red conectada gracias a los hipervínculos (<code>&lt;a&gt;</code>) y rica en contenido visual gracias a etiquetas multimedia como <code>&lt;img&gt;</code>, <code>&lt;video&gt;</code> y <code>&lt;audio&gt;</code>.
           </p>
+
+          <div class="alert alert-warning border-0 shadow-sm small">
+            <h6 class="fw-bold mb-1"><i class="bi bi-universal-access-circle me-1"></i>El atributo <code>alt</code> es obligatorio por accesibilidad</h6>
+            <p class="mb-0">
+              La etiqueta <code>&lt;img&gt;</code> es una etiqueta vacía (no tiene <code>&lt;/img&gt;</code>). Su atributo <code>alt="..."</code> describe la imagen para personas con discapacidad visual que usan lectores de pantalla y se muestra si la imagen falla al cargar.
+            </p>
+          </div>
+
           <ul class="list-group list-group-flush rounded-3 border mb-3 small">
             <li class="list-group-item">
-              <strong>Ruta Absoluta:</strong> Incluye el protocolo y dominio completo: <code>https://developer.mozilla.org</code>.
+              <strong>Rutas Absolutas:</strong> URL completa externa (ej. <code>https://ejemplo.com/foto.jpg</code>).
             </li>
             <li class="list-group-item">
-              <strong>Ruta Relativa:</strong> Apunta a un archivo dentro de tu propio proyecto: <code>./imagenes/logo.png</code> o <code>contacto.html</code>.
+              <strong>Rutas Relativas:</strong> Ubicación dentro de tu propio proyecto (ej. <code>./imagenes/logo.png</code>).
             </li>
             <li class="list-group-item">
-              <strong>Accesibilidad en Imágenes (<code>alt</code>):</strong> El atributo <code>alt</code> describe la imagen para personas con discapacidad visual que usan lectores de pantalla y aparece si la imagen no carga.
+              <strong><code>target="_blank"</code> + <code>rel="noopener"</code>:</strong> Abre enlaces externos en una pestaña nueva de forma segura.
             </li>
           </ul>
 
           <div class="code-wrapper">
             <div class="code-header">
-              <span><i class="bi bi-filetype-html me-1 text-danger"></i> enlaces_medios.html</span>
-              <button class="btn btn-sm btn-outline-light py-0 px-2 copy-btn" data-target="code-html-m3">
+              <span><i class="bi bi-filetype-html me-1 text-warning"></i> enlaces_multimedia.html</span>
+              <button class="btn btn-sm btn-outline-light py-0 px-2 copy-btn" data-target="code-m3">
                 <i class="bi bi-clipboard me-1"></i>Copiar código
               </button>
             </div>
-            <pre class="code-body" id="code-html-m3"><code><span class="cmt">&lt;!-- Enlace seguro que abre en pestaña nueva --&gt;</span>
-<span class="tag">&lt;a</span> <span class="attr">href</span>=<span class="val">"https://w3.org"</span> <span class="attr">target</span>=<span class="val">"_blank"</span> <span class="attr">rel</span>=<span class="val">"noopener"</span><span class="tag">&gt;</span>Consorcio W3C<span class="tag">&lt;/a&gt;</span>
+            <pre class="code-body" id="code-m3"><code><span class="cmt">&lt;!-- Enlace seguro en nueva pestaña --&gt;</span>
+<span class="tag">&lt;a</span> <span class="attr">href</span>=<span class="val">"https://developer.mozilla.org"</span> <span class="attr">target</span>=<span class="val">"_blank"</span> <span class="attr">rel</span>=<span class="val">"noopener"</span><span class="tag">&gt;</span>
+  Documentación MDN
+<span class="tag">&lt;/a&gt;</span>
 
-<span class="cmt">&lt;!-- Imagen accesible --&gt;</span>
-<span class="tag">&lt;img</span> <span class="attr">src</span>=<span class="val">"foto.jpg"</span> <span class="attr">alt</span>=<span class="val">"Montañas nevadas al amanecer"</span> <span class="tag">/&gt;</span>
+<span class="cmt">&lt;!-- Imagen accesible y responsiva --&gt;</span>
+<span class="tag">&lt;img</span> <span class="attr">src</span>=<span class="val">"paisaje.jpg"</span> <span class="attr">alt</span>=<span class="val">"Montañas nevadas al amanecer"</span> <span class="attr">width</span>=<span class="val">"400"</span> <span class="tag">/&gt;</span>
 
-<span class="cmt">&lt;!-- Video nativo HTML5 --&gt;</span>
-<span class="tag">&lt;video</span> <span class="attr">src</span>=<span class="val">"clase.mp4"</span> <span class="attr">controls</span> <span class="attr">muted</span><span class="tag">&gt;&lt;/video&gt;</span></code></pre>
+<span class="cmt">&lt;!-- Video nativo HTML5 con controles --&gt;</span>
+<span class="tag">&lt;video</span> <span class="attr">src</span>=<span class="val">"intro.mp4"</span> <span class="attr">controls</span> <span class="attr">width</span>=<span class="val">"100%"</span><span class="tag">&gt;&lt;/video&gt;</span></code></pre>
           </div>
         </div>
 
-        <!-- Laboratorio 3: Inspector Multimedia y Accesibilidad -->
+        <!-- Laboratorio Interactivo Módulo 3: Inspector de Tarjeta Multimedia -->
         <div class="col-lg-6">
           <div class="card lab-card h-100 shadow-sm">
             <div class="card-header lab-header py-3">
-              <h5 class="card-title mb-0 fw-bold" style="color: var(--html-orange);">
-                <i class="bi bi-eye-fill me-2"></i>Lab 3: Simulador de Accesibilidad (alt) y Enlaces
+              <h5 class="card-title mb-0 fw-bold text-html">
+                <i class="bi bi-image-fill me-2"></i>Lab 3: Inspector de Tarjeta Multimedia
               </h5>
-              <small class="text-body-secondary">Comprueba cómo un lector de pantalla interpreta una imagen según su atributo <code>alt</code>.</small>
+              <small class="text-body-secondary">Modifica atributos de accesibilidad, tamaño y enlaces para probar su impacto real.</small>
             </div>
-            <div class="card-body d-flex flex-column justify-content-between">
-              <div>
-                <div class="mb-2">
-                  <label for="m3AltInput" class="form-label small fw-semibold mb-1">Texto del atributo <code>alt="..."</code>:</label>
-                  <input type="text" id="m3AltInput" class="form-control form-control-sm" value="Diagrama de la estructura de un documento HTML5" placeholder="Déjalo vacío para simular un error de accesibilidad..." />
+            <div class="card-body">
+              <div class="row g-2 mb-3">
+                <div class="col-sm-7">
+                  <label for="m3AltInput" class="form-label small fw-semibold mb-1">Atributo <code>alt</code> (Descripción accesible):</label>
+                  <input type="text" id="m3AltInput" class="form-control form-control-sm" value="Código HTML5 iluminado en pantalla" placeholder="Describe la imagen..." />
                 </div>
-
-                <div class="d-flex flex-wrap gap-3 mb-3 small">
-                  <div class="form-check form-switch">
-                    <input class="form-check-input" type="checkbox" id="m3BrokenImgSwitch" />
-                    <label class="form-check-label" for="m3BrokenImgSwitch">Simular imagen rota (404)</label>
-                  </div>
-                  <div class="form-check form-switch">
-                    <input class="form-check-input" type="checkbox" id="m3TargetBlankSwitch" checked />
-                    <label class="form-check-label" for="m3TargetBlankSwitch"><code>target="_blank"</code> en enlace</label>
-                  </div>
+                <div class="col-sm-5">
+                  <label for="m3WidthRange" class="form-label small fw-semibold mb-1">Ancho <code>width</code>: <span id="m3WidthVal" class="text-html fw-bold">100%</span></label>
+                  <input type="range" id="m3WidthRange" class="form-range" min="40" max="100" value="100" />
                 </div>
               </div>
 
-              <!-- Resultado de auditoría y vista previa -->
-              <div class="browser-preview">
-                <div class="d-flex align-items-center gap-3 mb-2 pb-2 border-bottom">
-                  <div id="m3ImgVisualBox" class="rounded d-flex align-items-center justify-content-center bg-warning-subtle text-warning-emphasis border p-2 text-center" style="width: 110px; height: 70px; font-size: 0.75rem;">
-                    <i class="bi bi-image fs-3"></i>
-                  </div>
-                  <div class="small">
-                    <div class="fw-bold"><i class="bi bi-volume-up-fill text-primary me-1"></i>Lector de pantalla lee:</div>
-                    <div id="m3ScreenReaderOutput" class="fst-italic text-body-secondary">
-                      "Imagen: Diagrama de la estructura de un documento HTML5"
-                    </div>
-                  </div>
+              <div class="d-flex flex-wrap gap-3 mb-3 small">
+                <div class="form-check form-switch">
+                  <input class="form-check-input" type="checkbox" id="m3TargetBlankCheck" checked />
+                  <label class="form-check-label" for="m3TargetBlankCheck"><code>target="_blank"</code> (Nueva pestaña)</label>
                 </div>
-                <div id="m3A11yAlert" class="alert alert-success py-1 px-2 mb-2 small">
-                  <i class="bi bi-check-circle-fill me-1"></i>¡Excelente! La imagen es accesible.
-                </div>
-                <div class="small font-monospace text-truncate" id="m3LinkPreviewCode">
-                  &lt;a href="https://developer.mozilla.org" target="_blank" rel="noopener"&gt;Documentación MDN&lt;/a&gt;
+                <div class="form-check form-switch">
+                  <input class="form-check-input" type="checkbox" id="m3SimulateBrokenCheck" />
+                  <label class="form-check-label text-danger" for="m3SimulateBrokenCheck">Simular enlace roto de imagen</label>
                 </div>
               </div>
+
+              <!-- Vista previa de la tarjeta multimedia -->
+              <div class="live-preview-box text-center mb-3">
+                <div class="mx-auto" id="m3ImageWrapper" style="width: 100%; transition: width 0.2s ease;">
+                  <img
+                    id="m3PreviewImg"
+                    src="https://placehold.co/600x240/e34f26/ffffff?text=HTML5+Multimedia+Preview"
+                    onerror="this.onerror=null; this.src='https://placehold.co/600x240/334155/f8fafc?text=Imagen+no+disponible+(Texto+ALT+visible)';"
+                    alt="Código HTML5 iluminado en pantalla"
+                    class="img-fluid rounded-3 shadow-sm mb-2"
+                  />
+                </div>
+                <div id="m3A11yStatus" class="small mb-2 text-success fw-semibold">
+                  <i class="bi bi-check-circle-fill me-1"></i>Accesibilidad OK: Lector de pantalla leerá "Código HTML5 iluminado en pantalla"
+                </div>
+                <a id="m3PreviewLink" href="#modulo-3" target="_blank" rel="noopener" class="btn btn-sm btn-outline-primary">
+                  Explorar Recurso <i id="m3LinkIcon" class="bi bi-box-arrow-up-right ms-1"></i>
+                </a>
+              </div>
+
+              <div class="p-2 rounded bg-dark text-light font-monospace small text-break" id="m3CodeOutput"></div>
             </div>
           </div>
         </div>
@@ -646,93 +672,85 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- MÓDULO 4: HTML5 SEMÁNTICO (EL GRAN SALTO)                           -->
+    <!-- MÓDULO 4: HTML5 SEMÁNTICO (EL GRAN CAMBIO)                          -->
     <!-- =================================================================== -->
     <section id="modulo-4" class="mb-5 pb-4 border-bottom">
       <div class="d-flex align-items-center gap-3 mb-4">
-        <span class="module-number shadow-sm">4</span>
+        <span class="module-number bg-html shadow-sm">4</span>
         <div>
-          <span class="text-uppercase fw-bold small" style="color: var(--html-orange);">Módulo 04 • Arquitectura Moderna</span>
-          <h2 class="h3 fw-bold mb-0">HTML5 Semántico: Adiós a la "Sopa de &lt;div&gt;"</h2>
+          <span class="text-uppercase text-html fw-bold small">Módulo 04 • Arquitectura Moderna</span>
+          <h2 class="h3 fw-bold mb-0">HTML5 Semántico (El Gran Cambio)</h2>
         </div>
       </div>
 
       <div class="row g-4">
         <div class="col-lg-5">
           <p>
-            Antes de HTML5, todo se construía con contenedores genéricos <code>&lt;div id="header"&gt;</code> o <code>&lt;div class="menu"&gt;</code>. Para una máquina, todos eran bloques sin significado.
+            Antes de HTML5, los desarrolladores sufrían de <strong>"divitis"</strong>: construir toda la web usando cajas genéricas <code>&lt;div id="header"&gt;</code>, <code>&lt;div class="menu"&gt;</code>. Para una máquina, un <code>&lt;div&gt;</code> no significa nada.
           </p>
           <p class="small text-body-secondary">
-            <strong>HTML5 introdujo etiquetas semánticas</strong> que describen el rol exacto de cada sección. Esto mejora radicalmente el posicionamiento en Google (SEO), facilita la navegación por teclado/voz y hace tu código mucho más limpio.
+            <strong>HTML5 Semántico</strong> introdujo etiquetas que describen exactamente <em>qué es</em> su contenido. Esto mejora drásticamente el <strong>SEO</strong> (posicionamiento en buscadores), la <strong>accesibilidad</strong> y la lectura del código.
           </p>
 
-          <div class="code-wrapper">
-            <div class="code-header">
-              <span><i class="bi bi-filetype-html me-1 text-danger"></i> layout_semantico.html</span>
-              <button class="btn btn-sm btn-outline-light py-0 px-2 copy-btn" data-target="code-html-m4">
-                <i class="bi bi-clipboard me-1"></i>Copiar código
-              </button>
-            </div>
-            <pre class="code-body" id="code-html-m4"><code><span class="tag">&lt;header&gt;</span>Logo y cabecera<span class="tag">&lt;/header&gt;</span>
-<span class="tag">&lt;nav&gt;</span>Menú de navegación<span class="tag">&lt;/nav&gt;</span>
-<span class="tag">&lt;main&gt;</span>
-  <span class="tag">&lt;article&gt;</span>Contenido independiente<span class="tag">&lt;/article&gt;</span>
-  <span class="tag">&lt;aside&gt;</span>Barra lateral relacionada<span class="tag">&lt;/aside&gt;</span>
-<span class="tag">&lt;/main&gt;</span>
-<span class="tag">&lt;footer&gt;</span>Pie de página y créditos<span class="tag">&lt;/footer&gt;</span></code></pre>
-          </div>
+          <ul class="list-group list-group-flush rounded-3 border small">
+            <li class="list-group-item"><code>&lt;header&gt;</code>: Cabecera introductoria o logotipo.</li>
+            <li class="list-group-item"><code>&lt;nav&gt;</code>: Bloque principal de enlaces de navegación.</li>
+            <li class="list-group-item"><code>&lt;main&gt;</code>: Contenido único y central del documento.</li>
+            <li class="list-group-item"><code>&lt;article&gt;</code>: Contenido independiente (noticia, post, tarjeta).</li>
+            <li class="list-group-item"><code>&lt;section&gt;</code>: Agrupación temática con encabezado propio.</li>
+            <li class="list-group-item"><code>&lt;aside&gt;</code>: Barra lateral o información complementaria.</li>
+            <li class="list-group-item"><code>&lt;footer&gt;</code>: Pie de página con autoría, enlaces legales o contacto.</li>
+          </ul>
         </div>
 
-        <!-- Laboratorio 4: Rayos X Semánticos -->
+        <!-- Laboratorio Interactivo Módulo 4: Rayos X de Estructura Semántica -->
         <div class="col-lg-7">
           <div class="card lab-card h-100 shadow-sm">
             <div class="card-header lab-header py-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
               <div>
-                <h5 class="card-title mb-0 fw-bold" style="color: var(--html-orange);">
-                  <i class="bi bi-bounding-box me-2"></i>Lab 4: Rayos X de HTML5 Semántico
+                <h5 class="card-title mb-0 fw-bold text-html">
+                  <i class="bi bi-layout-wtf me-2"></i>Lab 4: Rayos X de Estructura Semántica
                 </h5>
-                <small class="text-body-secondary">Haz clic en cualquier bloque de la maqueta para inspeccionar su función.</small>
+                <small class="text-body-secondary">Alterna entre "Divitis" y "HTML5 Semántico", y haz clic en cada bloque.</small>
               </div>
-              <div class="form-check form-switch m-0">
-                <input class="form-check-input" type="checkbox" id="m4XrayToggle" checked />
-                <label class="form-check-label small fw-bold" for="m4XrayToggle">Ver Etiquetas</label>
+              <div class="btn-group btn-group-sm" role="group" aria-label="Modo de estructura">
+                <button type="button" id="m4SemanticModeBtn" class="btn btn-html active">HTML5 Semántico</button>
+                <button type="button" id="m4DivModeBtn" class="btn btn-outline-secondary">Modo &lt;div&gt; antiguo</button>
               </div>
             </div>
+
             <div class="card-body">
-              <!-- Maqueta interactiva -->
-              <div id="m4Wireframe" class="xray-active d-flex flex-column gap-2 mb-3 small">
-                <div class="xray-zone selected-zone" data-tag="header">
-                  <span class="xray-tag-pill">&lt;header&gt;</span>
-                  <div class="fw-bold">Encabezado del Sitio</div>
+              <!-- Maqueta visual interactiva -->
+              <div class="d-flex flex-column gap-2 font-monospace small mb-3" id="m4XrayMap">
+                <div class="xray-block bg-danger-subtle text-danger-emphasis active-xray" data-role="header">
+                  <strong class="xray-label">&lt;header&gt;</strong> — Cabecera del Sitio Web
                 </div>
-                <div class="xray-zone" data-tag="nav">
-                  <span class="xray-tag-pill">&lt;nav&gt;</span>
-                  <div>Inicio • Artículos • Contacto</div>
+                <div class="xray-block bg-warning-subtle text-warning-emphasis" data-role="nav">
+                  <strong class="xray-label">&lt;nav&gt;</strong> — Inicio | Cursos | Blog | Contacto
                 </div>
                 <div class="row g-2">
-                  <div class="col-8">
-                    <div class="xray-zone h-100" data-tag="main">
-                      <span class="xray-tag-pill">&lt;main&gt; + &lt;article&gt;</span>
-                      <div class="fw-semibold">Artículo Principal</div>
-                      <span class="text-body-secondary">Contenido único y central de la página.</span>
+                  <div class="col-md-8">
+                    <div class="xray-block bg-primary-subtle text-primary-emphasis h-100" data-role="main">
+                      <strong class="xray-label">&lt;main&gt;</strong> — Contenido Principal
+                      <div class="xray-block bg-info-subtle text-info-emphasis mt-2" data-role="article">
+                        <strong class="xray-label">&lt;article&gt;</strong> — Artículo: ¿Por qué importa la semántica?
+                      </div>
                     </div>
                   </div>
-                  <div class="col-4">
-                    <div class="xray-zone h-100" data-tag="aside">
-                      <span class="xray-tag-pill">&lt;aside&gt;</span>
-                      <div>Enlaces extra</div>
+                  <div class="col-md-4">
+                    <div class="xray-block bg-secondary-subtle text-secondary-emphasis h-100 d-flex flex-column justify-content-center" data-role="aside">
+                      <strong class="xray-label">&lt;aside&gt;</strong> — Barra lateral / Artículos relacionados
                     </div>
                   </div>
                 </div>
-                <div class="xray-zone" data-tag="footer">
-                  <span class="xray-tag-pill">&lt;footer&gt;</span>
-                  <div>© 2026 Derechos Reservados</div>
+                <div class="xray-block bg-success-subtle text-success-emphasis" data-role="footer">
+                  <strong class="xray-label">&lt;footer&gt;</strong> — © 2026 Pie de página y enlaces legales
                 </div>
               </div>
 
-              <!-- Explicación dinámica de la zona seleccionada -->
-              <div id="m4ZoneInspector" class="alert alert-warning mb-0 py-2 small">
-                <strong><code>&lt;header&gt;</code>:</strong> Representa el encabezado introductorio de la página o de una sección. Suele contener el logotipo, título y buscador.
+              <!-- Explicación del bloque seleccionado -->
+              <div class="alert alert-secondary mb-0 small" id="m4RoleExplanation">
+                <strong><i class="bi bi-search me-1"></i>Rol de <code>&lt;header&gt;</code>:</strong> Representa la cabecera introductoria de la página o de una sección. Suele contener el logotipo, título principal y buscador.
               </div>
             </div>
           </div>
@@ -741,103 +759,77 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- MÓDULO 5: TABLAS ESTRUCTURADAS                                      -->
+    <!-- MÓDULO 5: TABLAS DE DATOS                                           -->
     <!-- =================================================================== -->
     <section id="modulo-5" class="mb-5 pb-4 border-bottom">
       <div class="d-flex align-items-center gap-3 mb-4">
-        <span class="module-number shadow-sm">5</span>
+        <span class="module-number bg-html shadow-sm">5</span>
         <div>
-          <span class="text-uppercase fw-bold small" style="color: var(--html-orange);">Módulo 05 • Datos Tabulares</span>
-          <h2 class="h3 fw-bold mb-0">Tablas Estructuradas y Accesibles</h2>
+          <span class="text-uppercase text-html fw-bold small">Módulo 05 • Información Tabular</span>
+          <h2 class="h3 fw-bold mb-0">Tablas de Datos Estructuradas</h2>
         </div>
       </div>
 
       <div class="row g-4">
         <div class="col-lg-5">
           <p>
-            Las tablas en HTML5 sirven <strong>exclusivamente para presentar datos tabulares</strong> (como horarios, precios o estadísticas), jamás para maquetar el diseño de una página web.
+            Las tablas en HTML5 sirven exclusivamente para mostrar <strong>datos tabulares</strong> (como horarios, precios, estadísticas o comparativas), nunca para maquetar el diseño general de una página.
           </p>
-          <ul class="list-group list-group-flush rounded-3 border mb-3 small">
-            <li class="list-group-item"><code>&lt;thead&gt;</code>: Agrupa las filas de cabecera de columnas.</li>
-            <li class="list-group-item"><code>&lt;tbody&gt;</code>: Contiene los registros principales de datos.</li>
-            <li class="list-group-item"><code>&lt;th scope="col"&gt;</code>: Celda de encabezado que indica a lectores de pantalla a qué columna pertenece cada dato.</li>
-            <li class="list-group-item"><code>&lt;td&gt;</code>: Celda estándar de dato (Table Data).</li>
-          </ul>
 
-          <div class="code-wrapper">
-            <div class="code-header">
-              <span><i class="bi bi-filetype-html me-1 text-danger"></i> tabla_datos.html</span>
-              <button class="btn btn-sm btn-outline-light py-0 px-2 copy-btn" data-target="code-html-m5">
-                <i class="bi bi-clipboard me-1"></i>Copiar código
-              </button>
-            </div>
-            <pre class="code-body" id="code-html-m5"><code><span class="tag">&lt;table&gt;</span>
-  <span class="tag">&lt;thead&gt;</span>
-    <span class="tag">&lt;tr&gt;</span>
-      <span class="tag">&lt;th</span> <span class="attr">scope</span>=<span class="val">"col"</span><span class="tag">&gt;</span>Etiqueta<span class="tag">&lt;/th&gt;</span>
-      <span class="tag">&lt;th</span> <span class="attr">scope</span>=<span class="val">"col"</span><span class="tag">&gt;</span>Uso<span class="tag">&lt;/th&gt;</span>
-    <span class="tag">&lt;/tr&gt;</span>
-  <span class="tag">&lt;/thead&gt;</span>
-  <span class="tag">&lt;tbody&gt;</span>
-    <span class="tag">&lt;tr&gt;</span>
-      <span class="tag">&lt;td&gt;</span>&amp;lt;tr&amp;gt;<span class="tag">&lt;/td&gt;</span>
-      <span class="tag">&lt;td&gt;</span>Fila de tabla<span class="tag">&lt;/td&gt;</span>
-    <span class="tag">&lt;/tr&gt;</span>
-  <span class="tag">&lt;/tbody&gt;</span>
-<span class="tag">&lt;/table&gt;</span></code></pre>
-          </div>
+          <ul class="list-group list-group-flush rounded-3 border mb-3 small">
+            <li class="list-group-item"><code>&lt;table&gt;</code>: Contenedor principal de la tabla.</li>
+            <li class="list-group-item"><code>&lt;thead&gt;</code>: Agrupa la fila de encabezados de columna.</li>
+            <li class="list-group-item"><code>&lt;tbody&gt;</code>: Agrupa las filas con los datos principales.</li>
+            <li class="list-group-item"><code>&lt;tr&gt;</code>: Define una fila horizontal (<em>Table Row</em>).</li>
+            <li class="list-group-item"><code>&lt;th&gt;</code>: Celda de encabezado (negrita y centrada por defecto).</li>
+            <li class="list-group-item"><code>&lt;td&gt;</code>: Celda estándar de dato (<em>Table Data</em>).</li>
+          </ul>
         </div>
 
-        <!-- Laboratorio 5: Generador Dinámico de Filas -->
+        <!-- Laboratorio Interactivo Módulo 5: Generador de Tabla HTML -->
         <div class="col-lg-7">
           <div class="card lab-card h-100 shadow-sm">
             <div class="card-header lab-header py-3">
-              <h5 class="card-title mb-0 fw-bold" style="color: var(--html-orange);">
-                <i class="bi bi-table me-2"></i>Lab 5: Constructor de Filas (<code>&lt;tr&gt;</code> y <code>&lt;td&gt;</code>)
+              <h5 class="card-title mb-0 fw-bold text-html">
+                <i class="bi bi-table me-2"></i>Lab 5: Generador de Tabla HTML en Vivo
               </h5>
-              <small class="text-body-secondary">Agrega registros a la tabla y observa cómo se generan las etiquetas HTML automáticamente.</small>
+              <small class="text-body-secondary">Agrega o elimina filas de tecnologías y observa la tabla renderizada junto con su código HTML.</small>
             </div>
-            <div class="card-body d-flex flex-column justify-content-between">
-              <div>
-                <div class="row g-2 mb-3">
-                  <div class="col-sm-4">
-                    <input type="text" id="m5LangInput" class="form-control form-control-sm" placeholder="Tecnología (ej. CSS3)" value="CSS3" />
-                  </div>
-                  <div class="col-sm-5">
-                    <input type="text" id="m5RoleInput" class="form-control form-control-sm" placeholder="Función (ej. Diseño visual)" value="Diseño y estilos" />
-                  </div>
-                  <div class="col-sm-3 d-grid">
-                    <button id="m5AddRowBtn" class="btn btn-sm text-white" style="background-color: var(--html-orange);">
-                      <i class="bi bi-plus-circle me-1"></i>Añadir Fila
-                    </button>
-                  </div>
+            <div class="card-body">
+              <!-- Controles para agregar fila -->
+              <div class="row g-2 mb-3">
+                <div class="col-sm-5">
+                  <input type="text" id="m5TechInput" class="form-control form-control-sm" placeholder="Tecnología (ej. CSS3)" value="CSS3" />
                 </div>
-
-                <div class="table-responsive mb-3">
-                  <table class="table table-sm table-bordered table-striped align-middle small mb-0">
-                    <thead class="table-dark">
-                      <tr>
-                        <th scope="col">Tecnología</th>
-                        <th scope="col">Rol en la Web</th>
-                      </tr>
-                    </thead>
-                    <tbody id="m5TableBody">
-                      <tr>
-                        <td>HTML5</td>
-                        <td>Estructura y semántica</td>
-                      </tr>
-                    </tbody>
-                  </table>
+                <div class="col-sm-4">
+                  <input type="text" id="m5RoleInput" class="form-control form-control-sm" placeholder="Función (ej. Estilos)" value="Diseño y Estilos" />
+                </div>
+                <div class="col-sm-3">
+                  <button type="button" id="m5AddRowBtn" class="btn btn-sm btn-html w-100">
+                    <i class="bi bi-plus-circle me-1"></i>Agregar &lt;tr&gt;
+                  </button>
                 </div>
               </div>
 
-              <div>
-                <span class="small fw-semibold text-body-secondary d-block mb-1">Código generado dentro de <code>&lt;tbody&gt;</code>:</span>
-                <pre id="m5TableCodePreview" class="p-2 rounded bg-dark text-light font-monospace small mb-0" style="max-height: 110px; overflow-y: auto;">&lt;tr&gt;
-  &lt;td&gt;HTML5&lt;/td&gt;
-  &lt;td&gt;Estructura y semántica&lt;/td&gt;
-&lt;/tr&gt;</pre>
+              <!-- Tabla renderizada -->
+              <div class="table-responsive mb-3">
+                <table class="table table-sm table-striped table-bordered align-middle small mb-0">
+                  <thead class="table-dark">
+                    <tr>
+                      <th>Tecnología (&lt;th&gt;)</th>
+                      <th>Rol en la Web (&lt;th&gt;)</th>
+                      <th class="text-center" style="width: 80px;">Acción</th>
+                    </tr>
+                  </thead>
+                  <tbody id="m5TableBody">
+                    <!-- Filas gestionadas por JS -->
+                  </tbody>
+                </table>
               </div>
+
+              <!-- Código fuente HTML generado -->
+              <label class="small fw-semibold text-body-secondary mb-1">Código HTML resultante:</label>
+              <pre id="m5TableCodeOutput" class="p-2 rounded bg-dark text-success font-monospace small mb-0" style="max-height: 150px; overflow-y: auto;"></pre>
             </div>
           </div>
         </div>
@@ -845,96 +837,82 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- MÓDULO 6: FORMULARIOS MODERNOS Y VALIDACIÓN NATIVA HTML5            -->
+    <!-- MÓDULO 6: FORMULARIOS E INPUTS MODERNOS DE HTML5                    -->
     <!-- =================================================================== -->
     <section id="modulo-6" class="mb-5 pb-4 border-bottom">
       <div class="d-flex align-items-center gap-3 mb-4">
-        <span class="module-number shadow-sm">6</span>
+        <span class="module-number bg-html shadow-sm">6</span>
         <div>
-          <span class="text-uppercase fw-bold small" style="color: var(--html-orange);">Módulo 06 • Entrada de Datos</span>
-          <h2 class="h3 fw-bold mb-0">Formularios y Validación Nativa sin JavaScript</h2>
+          <span class="text-uppercase text-html fw-bold small">Módulo 06 • Interacción con el Usuario</span>
+          <h2 class="h3 fw-bold mb-0">Formularios e Inputs Modernos de HTML5</h2>
         </div>
       </div>
 
       <div class="row g-4">
         <div class="col-lg-5">
           <p>
-            Los formularios (<code>&lt;form&gt;</code>) permiten recibir datos del usuario. HTML5 revolucionó los formularios incorporando <strong>tipos de entrada inteligentes</strong> y <strong>validación automática integrada</strong> en el navegador.
+            Los formularios (<code>&lt;form&gt;</code>) permiten recolectar información del usuario: registros, búsquedas, pagos o mensajes. HTML5 incorporó tipos inteligentes de <code>&lt;input&gt;</code> y <strong>validación nativa</strong> sin necesidad de escribir JavaScript.
           </p>
-          <ul class="list-group list-group-flush rounded-3 border mb-3 small">
+
+          <ul class="list-group list-group-flush rounded-3 border small">
             <li class="list-group-item">
-              <strong>Accesibilidad Obligatoria:</strong> Siempre vincula <code>&lt;label for="correo"&gt;</code> con <code>&lt;input id="correo"&gt;</code>. Al tocar la etiqueta, el cursor entra al campo.
+              <strong><code>&lt;label for="id"&gt;</code>:</strong> Vincula una etiqueta descriptiva con su campo. Al hacer clic en el texto, enfoca el input automáticamente.
             </li>
             <li class="list-group-item">
-              <strong>Tipos HTML5:</strong> <code>type="email"</code>, <code>date</code>, <code>color</code>, <code>number</code>, <code>range</code> adaptan el teclado en celulares.
+              <strong>Tipos modernos:</strong> <code>type="email"</code> (valida formato @), <code>type="number"</code>, <code>type="date"</code> (calendario), <code>type="color"</code> y <code>type="range"</code>.
             </li>
             <li class="list-group-item">
-              <strong>Validación Nativa:</strong> Atributos como <code>required</code>, <code>minlength</code> o <code>pattern</code> bloquean el envío si hay errores.
+              <strong>Atributos de validación:</strong> <code>required</code> (campo obligatorio), <code>minlength</code> (longitud mínima) y <code>placeholder</code> (texto guía).
             </li>
           </ul>
-
-          <div class="code-wrapper">
-            <div class="code-header">
-              <span><i class="bi bi-filetype-html me-1 text-danger"></i> formulario_nativo.html</span>
-              <button class="btn btn-sm btn-outline-light py-0 px-2 copy-btn" data-target="code-html-m6">
-                <i class="bi bi-clipboard me-1"></i>Copiar código
-              </button>
-            </div>
-            <pre class="code-body" id="code-html-m6"><code><span class="tag">&lt;form&gt;</span>
-  <span class="tag">&lt;label</span> <span class="attr">for</span>=<span class="val">"email"</span><span class="tag">&gt;</span>Correo electrónico:<span class="tag">&lt;/label&gt;</span>
-  <span class="tag">&lt;input</span> <span class="attr">id</span>=<span class="val">"email"</span> <span class="attr">type</span>=<span class="val">"email"</span> <span class="attr">required</span> <span class="tag">/&gt;</span>
-  <span class="tag">&lt;button</span> <span class="attr">type</span>=<span class="val">"submit"</span><span class="tag">&gt;</span>Enviar<span class="tag">&lt;/button&gt;</span>
-<span class="tag">&lt;/form&gt;</span></code></pre>
-          </div>
         </div>
 
-        <!-- Laboratorio 6: Probador de Inputs y Validación Nativa -->
+        <!-- Laboratorio Interactivo Módulo 6: Banco de Pruebas de Formularios -->
         <div class="col-lg-7">
           <div class="card lab-card h-100 shadow-sm">
             <div class="card-header lab-header py-3">
-              <h5 class="card-title mb-0 fw-bold" style="color: var(--html-orange);">
-                <i class="bi bi-ui-checks me-2"></i>Lab 6: Probador de Inputs y Validación HTML5
+              <h5 class="card-title mb-0 fw-bold text-html">
+                <i class="bi bi-ui-checks-grid me-2"></i>Lab 6: Banco de Pruebas de Formularios HTML5
               </h5>
-              <small class="text-body-secondary">Configura el atributo <code>type</code> y pulsa "Probar Envío" para ver la validación nativa del navegador.</small>
+              <small class="text-body-secondary">Configura el tipo de input y sus reglas de validación nativa, y ponlo a prueba.</small>
             </div>
             <div class="card-body">
               <div class="row g-2 mb-3">
                 <div class="col-sm-6">
-                  <label for="m6InputTypeSelect" class="form-label small fw-semibold mb-1">Atributo <code>type="..."</code>:</label>
-                  <select id="m6InputTypeSelect" class="form-select form-select-sm font-monospace">
-                    <option value="email">type="email"</option>
-                    <option value="date">type="date"</option>
-                    <option value="color">type="color"</option>
-                    <option value="number">type="number" (min=1, max=10)</option>
-                    <option value="url">type="url"</option>
+                  <label for="m6InputTypeSelect" class="form-label small fw-semibold mb-1">Tipo de <code>&lt;input type="..."&gt;</code>:</label>
+                  <select id="m6InputTypeSelect" class="form-select form-select-sm">
+                    <option value="email">email (Correo electrónico)</option>
+                    <option value="text">text (Texto con minlength="4")</option>
+                    <option value="number">number (Número entre 1 y 100)</option>
+                    <option value="date">date (Selector de fecha)</option>
+                    <option value="color">color (Selector de color)</option>
+                    <option value="range">range (Deslizador numérico)</option>
                   </select>
                 </div>
                 <div class="col-sm-6 d-flex align-items-end">
                   <div class="form-check form-switch mb-1">
-                    <input class="form-check-input" type="checkbox" id="m6RequiredSwitch" checked />
-                    <label class="form-check-label small fw-semibold" for="m6RequiredSwitch">Atributo <code>required</code> (Obligatorio)</label>
+                    <input class="form-check-input" type="checkbox" id="m6RequiredCheck" checked />
+                    <label class="form-check-label small fw-semibold" for="m6RequiredCheck">Atributo <code>required</code> (Obligatorio)</label>
                   </div>
                 </div>
               </div>
 
-              <!-- Formulario real que utiliza la validación nativa HTML5 -->
-              <form id="m6DemoForm" class="browser-preview">
-                <label id="m6DynamicLabel" for="m6DynamicInput" class="form-label small fw-bold">
-                  Ingresa un correo válido (<code>type="email"</code>):
-                </label>
+              <!-- Formulario interactivo real para probar validación HTML5 -->
+              <form id="m6DemoForm" class="live-preview-box mb-3">
+                <label id="m6DemoLabel" for="m6DemoInput" class="form-label fw-semibold small">Correo electrónico de prueba:</label>
                 <div class="input-group mb-2">
-                  <input id="m6DynamicInput" type="email" class="form-control" placeholder="ejemplo@dominio.com" required />
-                  <button type="submit" class="btn text-white" style="background-color: var(--html-orange);">
-                    Probar Envío
+                  <input type="email" id="m6DemoInput" class="form-control" placeholder="usuario@dominio.com" required />
+                  <button type="submit" class="btn btn-html">
+                    <i class="bi bi-send-check me-1"></i>Validar y Enviar
                   </button>
                 </div>
-                <div class="small font-monospace text-body-secondary mb-2" id="m6InputCodeTag">
-                  &lt;input id="campo" type="email" required /&gt;
-                </div>
-                <div id="m6ValidationMsg" class="alert alert-success py-1 px-2 mb-0 small d-none">
-                  <i class="bi bi-check-circle-fill me-1"></i>¡Validación HTML5 superada con éxito! El formulario es válido.
+                <div id="m6FormFeedback" class="small text-body-secondary">
+                  Intenta enviar el formulario vacío o con datos inválidos para ver la validación nativa de HTML5.
                 </div>
               </form>
+
+              <label class="small fw-semibold text-body-secondary mb-1">Etiqueta HTML5 generada en tiempo real:</label>
+              <div class="p-2 rounded bg-dark text-warning font-monospace small text-break" id="m6CodeOutput"></div>
             </div>
           </div>
         </div>
@@ -949,26 +927,37 @@
         <div class="card-header text-white py-3 px-4 d-flex flex-wrap justify-content-between align-items-center gap-2" style="background: linear-gradient(90deg, var(--html-orange), var(--html-orange-light));">
           <div>
             <h2 class="h4 fw-bold mb-0"><i class="bi bi-trophy-fill me-2 text-warning"></i>Evaluación Final de HTML5</h2>
-            <small class="opacity-90">Responde las 5 preguntas para certificar tus fundamentos de estructura web.</small>
+            <small class="opacity-90">Selecciona una respuesta en cada pregunta para recibir retroalimentación técnica inmediata.</small>
           </div>
-          <span id="quizScoreBadge" class="badge bg-light text-dark fs-6 px-3 py-2 rounded-pill">
-            Progreso: 0 / 5
-          </span>
+          <div class="d-flex align-items-center gap-2">
+            <span id="quizProgressBadge" class="badge bg-light text-dark fs-6 px-3 py-2 rounded-pill">
+              Respondidas: 0 / 5
+            </span>
+            <span id="quizScoreBadge" class="badge bg-dark text-warning fs-6 px-3 py-2 rounded-pill">
+              Puntaje: 0 / 5
+            </span>
+          </div>
         </div>
 
         <div class="card-body p-4">
-          <div id="quizContainer" class="d-flex flex-column gap-4">
-            <!-- Preguntas generadas dinámicamente -->
+          <!-- Barra de progreso interna del quiz -->
+          <div class="progress mb-4" style="height: 8px;" role="progressbar" aria-label="Progreso de la evaluación" aria-valuemin="0" aria-valuemax="100">
+            <div id="quizInternalProgress" class="progress-bar" style="width: 0%; background-color: var(--html-orange);"></div>
           </div>
 
-          <div id="quizFinalResult" class="alert alert-warning mt-4 d-none rounded-3" role="alert">
+          <div id="quizContainer" class="d-flex flex-column gap-4">
+            <!-- Las 5 preguntas se renderizan de forma segura mediante DOM API -->
+          </div>
+
+          <!-- Panel de resultado final al completar las 5 preguntas -->
+          <div id="quizFinalResult" class="alert alert-warning mt-4 d-none rounded-3 shadow-sm" role="alert">
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
               <div>
                 <h5 id="quizFinalTitle" class="fw-bold mb-1">¡Evaluación completada!</h5>
                 <p id="quizFinalMessage" class="mb-0"></p>
               </div>
-              <button id="quizRestartBtn" class="btn text-white rounded-pill px-4" style="background-color: var(--html-orange);">
-                <i class="bi bi-arrow-repeat me-1"></i>Intentar de nuevo
+              <button id="quizRestartBtn" type="button" class="btn text-white rounded-pill px-4 fw-semibold" style="background-color: var(--html-orange);">
+                <i class="bi bi-arrow-repeat me-1"></i>Reiniciar Evaluación
               </button>
             </div>
           </div>
@@ -978,25 +967,52 @@
 
   </main>
 
-  <!-- Pie de Página -->
-  <footer class="bg-body-tertiary border-top py-4 mt-5">
-    <div class="container text-center text-body-secondary small">
-      <p class="mb-1 fw-semibold text-body">AcademiaWeb • Introducción Interactiva a HTML5 y Estructura Web</p>
-      <p class="mb-0">Buenas prácticas: Estructura semántica, accesibilidad primero (<code>alt</code> y <code>label</code>) y validación nativa.</p>
+  <!-- ===================================================================== -->
+  <!-- FOOTER EDUCATIVO CON BUENAS PRÁCTICAS Y BOTÓN VOLVER ARRIBA           -->
+  <!-- ===================================================================== -->
+  <footer class="bg-body-tertiary border-top py-5 mt-5">
+    <div class="container">
+      <div class="row g-4 align-items-center mb-4">
+        <div class="col-lg-8">
+          <h5 class="fw-bold mb-2"><i class="bi bi-shield-check text-html me-2"></i>Reglas de Oro del Desarrollador HTML5</h5>
+          <div class="row row-cols-1 row-cols-md-3 g-3 small text-body-secondary">
+            <div>
+              <strong class="text-body d-block">1. Semántica Primero</strong>
+              Usa etiquetas con significado (<code>&lt;main&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;nav&gt;</code>) antes de recurrir a un <code>&lt;div&gt;</code>.
+            </div>
+            <div>
+              <strong class="text-body d-block">2. Accesibilidad Universal</strong>
+              Incluye siempre atributos <code>alt</code> en imágenes y vincula cada <code>&lt;label&gt;</code> con su <code>&lt;input&gt;</code>.
+            </div>
+            <div>
+              <strong class="text-body d-block">3. Código Limpio y Válido</strong>
+              Mantén una jerarquía lógica de encabezados (<code>&lt;h1&gt;</code> a <code>&lt;h6&gt;</code>) y cierra todas tus etiquetas.
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4 text-lg-end">
+          <a href="#inicio" class="btn btn-outline-secondary rounded-pill px-4">
+            <i class="bi bi-arrow-up-circle me-2"></i>Volver arriba
+          </a>
+        </div>
+      </div>
+      <div class="border-top pt-3 text-center text-body-secondary small">
+        AcademiaWeb • Curso Interactivo de Introducción a HTML5 y Desarrollo Web • Construido con HTML5 Semántico y Bootstrap 5.3
+      </div>
     </div>
   </footer>
 
-  <!-- Contenedor para Toast -->
+  <!-- Contenedor de notificaciones Toast -->
   <div id="toast-container" class="toast-container"></div>
 
   <!-- Bootstrap 5.3 Bundle JS -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
 
-  <!-- Lógica Interactiva de los 6 Módulos y Quiz -->
+  <!-- Lógica Interactiva de los 6 Laboratorios, Tema y Quiz -->
   <script>
     document.addEventListener("DOMContentLoaded", () => {
       // =========================================================================
-      // 1. GESTIÓN DE TEMA CLARO / OSCURO Y BARRA DE PROGRESO DE LECTURA
+      // 1. TEMA CLARO / OSCURO (data-bs-theme) Y BARRA DE PROGRESO DE LECTURA
       // =========================================================================
       const htmlElement = document.documentElement;
       const themeToggleBtn = document.getElementById("themeToggleBtn");
@@ -1049,7 +1065,7 @@
         toastEl.innerHTML = `
           <div class="d-flex">
             <div class="toast-body small">
-              <i class="bi bi-check-circle-fill text-warning me-2"></i>${message}
+              <i class="bi bi-check-circle-fill text-success me-2"></i>${message}
             </div>
             <button type="button" class="btn-close btn-close-white me-2 m-auto" aria-label="Cerrar"></button>
           </div>
@@ -1064,474 +1080,690 @@
           const targetId = btn.getAttribute("data-target");
           const codeEl = document.getElementById(targetId);
           if (!codeEl) return;
-          const tempArea = document.createElement("textarea");
-          tempArea.value = codeEl.innerText;
-          document.body.appendChild(tempArea);
-          tempArea.select();
+
+          const tempInput = document.createElement("textarea");
+          tempInput.value = codeEl.innerText;
+          document.body.appendChild(tempInput);
+          tempInput.select();
           try {
             document.execCommand("copy");
             showToast("¡Código HTML copiado al portapapeles!");
           } catch (err) {
-            showToast("No se pudo copiar automáticamente.");
+            showToast("No se pudo copiar el texto.");
           }
-          document.body.removeChild(tempArea);
+          document.body.removeChild(tempInput);
         });
       });
 
       // =========================================================================
-      // 3. MÓDULO 1: CONSTRUCTOR DE ETIQUETAS HTML EN VIVO
+      // 3. MÓDULO 1: CONSTRUCTOR DE ETIQUETAS EN VIVO
       // =========================================================================
       const m1TagSelect = document.getElementById("m1TagSelect");
-      const m1AttrLabel = document.getElementById("m1AttrLabel");
-      const m1AttrInput = document.getElementById("m1AttrInput");
-      const m1ContentGroup = document.getElementById("m1ContentGroup");
       const m1ContentInput = document.getElementById("m1ContentInput");
+      const m1AttrInput = document.getElementById("m1AttrInput");
+      const m1AttrLabel = document.getElementById("m1AttrLabel");
       const m1GeneratedCode = document.getElementById("m1GeneratedCode");
-      const m1BrowserRender = document.getElementById("m1BrowserRender");
+      const m1LiveRender = document.getElementById("m1LiveRender");
 
       function updateTagBuilder(resetDefaults = false) {
         const tag = m1TagSelect.value;
 
         if (resetDefaults) {
-          if (tag === "a") {
-            m1AttrLabel.textContent = "Atributo (href):";
-            m1AttrInput.value = "https://developer.mozilla.org";
-            m1ContentInput.value = "Explorar documentación web";
-          } else if (tag === "img") {
-            m1AttrLabel.textContent = "Atributo (alt):";
-            m1AttrInput.value = "Ilustración vectorial de ejemplo";
+          if (tag === "h1") {
+            m1ContentInput.value = "Bienvenidos a mi sitio web";
+            m1AttrLabel.innerHTML = 'Atributo adicional (ej. <code>title="..."</code>):';
+            m1AttrInput.value = 'title="Encabezado principal"';
+          } else if (tag === "p") {
+            m1ContentInput.value = "HTML5 estructura el contenido de forma clara y semántica.";
+            m1AttrLabel.innerHTML = 'Atributo adicional (ej. <code>lang="..."</code>):';
+            m1AttrInput.value = 'lang="es"';
+          } else if (tag === "a") {
+            m1ContentInput.value = "Visitar documentación oficial";
+            m1AttrLabel.innerHTML = 'Atributo de destino (<code>href="..."</code>):';
+            m1AttrInput.value = 'href="#modulo-1"';
           } else if (tag === "button") {
-            m1AttrLabel.textContent = "Atributo (type):";
-            m1AttrInput.value = "button";
             m1ContentInput.value = "Haz clic aquí";
-          } else if (tag === "h1") {
-            m1AttrLabel.textContent = "Atributo (class):";
-            m1AttrInput.value = "titulo-principal";
-            m1ContentInput.value = "Mi Gran Titular";
-          } else {
-            m1AttrLabel.textContent = "Atributo (title):";
-            m1AttrInput.value = "Texto descriptivo";
-            m1ContentInput.value = "Hola, soy un párrafo creado con HTML5.";
+            m1AttrLabel.innerHTML = 'Tipo de botón (<code>type="..."</code>):';
+            m1AttrInput.value = 'type="button"';
+          } else if (tag === "mark") {
+            m1ContentInput.value = "Texto importante resaltado";
+            m1AttrLabel.innerHTML = 'Atributo adicional:';
+            m1AttrInput.value = "";
           }
         }
 
-        const attrVal = m1AttrInput.value.trim();
-        const contentVal = m1ContentInput.value.trim() || "Contenido de ejemplo";
+        const safeContent = m1ContentInput.value || "Contenido de ejemplo";
+        const rawAttr = m1AttrInput.value.trim();
+        const attrString = rawAttr ? ` ${rawAttr}` : "";
 
-        if (tag === "img") {
-          m1ContentGroup.classList.add("d-none");
-          m1GeneratedCode.textContent = `<img src="ejemplo.svg" alt="${attrVal}" />`;
-          m1BrowserRender.innerHTML = `
-            <div class="text-center">
-              <div class="d-inline-flex align-items-center justify-content-center rounded bg-warning-subtle text-warning-emphasis border px-3 py-2 mb-1">
-                <i class="bi bi-card-image fs-2 me-2"></i>
-                <span class="small fw-semibold">Imagen Renderizada</span>
-              </div>
-              <div class="small text-body-secondary">alt="${attrVal}"</div>
-            </div>
-          `;
-        } else {
-          m1ContentGroup.classList.remove("d-none");
-          let attrName = "title";
-          if (tag === "a") attrName = "href";
-          else if (tag === "button") attrName = "type";
-          else if (tag === "h1") attrName = "class";
+        // Mostrar código escapado como texto seguro
+        m1GeneratedCode.textContent = `<${tag}${attrString}>${safeContent}</${tag}>`;
 
-          const attrString = attrVal ? ` ${attrName}="${attrVal}"` : "";
-          m1GeneratedCode.textContent = `<${tag}${attrString}>${contentVal}</${tag}>`;
+        // Renderizar elemento visualmente de forma segura
+        m1LiveRender.innerHTML = "";
+        const el = document.createElement(tag);
+        el.textContent = safeContent;
 
-          // Renderizado seguro en el contenedor
-          m1BrowserRender.innerHTML = "";
-          const el = document.createElement(tag);
-          el.textContent = contentVal;
-          if (tag === "h1") el.className = "h3 fw-bold mb-0";
-          if (tag === "p") el.className = "mb-0";
-          if (tag === "a") {
-            el.href = "#modulo-1";
-            el.className = "link-primary fw-semibold";
-            el.addEventListener("click", (e) => {
-              e.preventDefault();
-              showToast(`Enlace simulado hacia: ${attrVal || "#"}`);
-            });
-          }
-          if (tag === "button") {
-            el.className = "btn btn-primary btn-sm";
-          }
-          m1BrowserRender.appendChild(el);
+        if (tag === "h1") el.className = "h3 mb-0";
+        if (tag === "p") el.className = "mb-0";
+        if (tag === "a") {
+          el.href = "#modulo-1";
+          el.className = "link-primary fw-semibold";
         }
+        if (tag === "button") {
+          el.type = "button";
+          el.className = "btn btn-html";
+          el.addEventListener("click", () => showToast("¡Evento clic ejecutado en tu <button>!"));
+        }
+
+        m1LiveRender.appendChild(el);
       }
 
       m1TagSelect.addEventListener("change", () => updateTagBuilder(true));
-      m1AttrInput.addEventListener("input", () => updateTagBuilder(false));
       m1ContentInput.addEventListener("input", () => updateTagBuilder(false));
+      m1AttrInput.addEventListener("input", () => updateTagBuilder(false));
+      updateTagBuilder(false);
 
       // =========================================================================
-      // 4. MÓDULO 2: EDITOR DE ARTÍCULO SEMÁNTICO
+      // 4. MÓDULO 2: EDITOR DE ARTÍCULO EN VIVO
       // =========================================================================
-      const m2HeadingLevel = document.getElementById("m2HeadingLevel");
-      const m2TitleText = document.getElementById("m2TitleText");
-      const m2ListType = document.getElementById("m2ListType");
-      const m2ItemsInput = document.getElementById("m2ItemsInput");
+      const m2HeadingBtns = document.querySelectorAll(".m2-heading-btn");
+      const m2ToggleListBtn = document.getElementById("m2ToggleListBtn");
+      const m2ToggleStrongBtn = document.getElementById("m2ToggleStrongBtn");
       const m2ArticlePreview = document.getElementById("m2ArticlePreview");
+      const m2HtmlSourceOutput = document.getElementById("m2HtmlSourceOutput");
 
-      function renderArticlePreview() {
-        const hTag = m2HeadingLevel.value;
-        const title = m2TitleText.value.trim() || "Título del artículo";
-        const lTag = m2ListType.value;
-        const items = m2ItemsInput.value
-          .split(",")
-          .map((s) => s.trim())
-          .filter(Boolean);
+      let m2CurrentHeading = "h1";
+      let m2IsOrderedList = false;
+      let m2UseStrong = true;
 
-        m2ArticlePreview.innerHTML = "";
+      function renderArticleLab() {
+        const listTag = m2IsOrderedList ? "ol" : "ul";
+        const headingClass = m2CurrentHeading === "h1" ? "h3 fw-bold" : m2CurrentHeading === "h2" ? "h4 fw-bold" : "h5 fw-bold";
+        const emphasizedPhrase = m2UseStrong ? "<strong>granos recién molidos</strong>" : "granos recién molidos";
 
-        const headingEl = document.createElement(hTag);
-        headingEl.textContent = title;
-        headingEl.className = hTag === "h1" ? "h3 fw-bold" : hTag === "h2" ? "h4 fw-bold" : "h5 fw-bold";
-        m2ArticlePreview.appendChild(headingEl);
+        m2ArticlePreview.innerHTML = `
+          <${m2CurrentHeading} class="${headingClass}">Receta de Café Perfecto</${m2CurrentHeading}>
+          <p class="mb-2">Para preparar una taza inolvidable necesitas ${emphasizedPhrase} y agua filtrada.</p>
+          <${listTag} class="mb-0">
+            <li>Calentar el agua a 92°C</li>
+            <li>Moler el café al instante</li>
+            <li>Servir y disfrutar</li>
+          </${listTag}>
+        `;
 
-        const pEl = document.createElement("p");
-        pEl.className = "small mb-2";
-        pEl.innerHTML = "Este bloque utiliza <strong>etiquetas semánticas</strong> y <em>jerarquía clara</em>:";
-        m2ArticlePreview.appendChild(pEl);
-
-        const listEl = document.createElement(lTag);
-        listEl.className = "mb-0 small";
-        (items.length ? items : ["Elemento de lista"]).forEach((itemText) => {
-          const li = document.createElement("li");
-          li.textContent = itemText;
-          listEl.appendChild(li);
-        });
-        m2ArticlePreview.appendChild(listEl);
+        m2HtmlSourceOutput.textContent = `<${m2CurrentHeading}>Receta de Café Perfecto</${m2CurrentHeading}>
+<p>Para preparar una taza inolvidable necesitas ${emphasizedPhrase} y agua filtrada.</p>
+<${listTag}>
+  <li>Calentar el agua a 92°C</li>
+  <li>Moler el café al instante</li>
+  <li>Servir y disfrutar</li>
+</${listTag}>`;
       }
 
-      [m2HeadingLevel, m2TitleText, m2ListType, m2ItemsInput].forEach((control) => {
-        control.addEventListener("input", renderArticlePreview);
+      m2HeadingBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          m2HeadingBtns.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          m2CurrentHeading = btn.getAttribute("data-level");
+          renderArticleLab();
+        });
       });
 
+      m2ToggleListBtn.addEventListener("click", () => {
+        m2IsOrderedList = !m2IsOrderedList;
+        m2ToggleListBtn.innerHTML = m2IsOrderedList
+          ? '<i class="bi bi-arrow-left-right me-1"></i>Cambiar a &lt;ul&gt; (Viñetas)'
+          : '<i class="bi bi-arrow-left-right me-1"></i>Cambiar a &lt;ol&gt; (Numerada)';
+        renderArticleLab();
+      });
+
+      m2ToggleStrongBtn.addEventListener("click", () => {
+        m2UseStrong = !m2UseStrong;
+        m2ToggleStrongBtn.innerHTML = m2UseStrong
+          ? '<i class="bi bi-type-bold me-1"></i>Énfasis &lt;strong&gt;: ON'
+          : '<i class="bi bi-type-bold me-1"></i>Énfasis &lt;strong&gt;: OFF';
+        renderArticleLab();
+      });
+
+      renderArticleLab();
+
       // =========================================================================
-      // 5. MÓDULO 3: SIMULADOR DE ACCESIBILIDAD Y ENLACES
+      // 5. MÓDULO 3: INSPECTOR DE TARJETA MULTIMEDIA
       // =========================================================================
       const m3AltInput = document.getElementById("m3AltInput");
-      const m3BrokenImgSwitch = document.getElementById("m3BrokenImgSwitch");
-      const m3TargetBlankSwitch = document.getElementById("m3TargetBlankSwitch");
-      const m3ImgVisualBox = document.getElementById("m3ImgVisualBox");
-      const m3ScreenReaderOutput = document.getElementById("m3ScreenReaderOutput");
-      const m3A11yAlert = document.getElementById("m3A11yAlert");
-      const m3LinkPreviewCode = document.getElementById("m3LinkPreviewCode");
+      const m3WidthRange = document.getElementById("m3WidthRange");
+      const m3WidthVal = document.getElementById("m3WidthVal");
+      const m3TargetBlankCheck = document.getElementById("m3TargetBlankCheck");
+      const m3SimulateBrokenCheck = document.getElementById("m3SimulateBrokenCheck");
+      const m3ImageWrapper = document.getElementById("m3ImageWrapper");
+      const m3PreviewImg = document.getElementById("m3PreviewImg");
+      const m3A11yStatus = document.getElementById("m3A11yStatus");
+      const m3PreviewLink = document.getElementById("m3PreviewLink");
+      const m3LinkIcon = document.getElementById("m3LinkIcon");
+      const m3CodeOutput = document.getElementById("m3CodeOutput");
 
       function updateMultimediaLab() {
         const altText = m3AltInput.value.trim();
-        const isBroken = m3BrokenImgSwitch.checked;
-        const isBlank = m3TargetBlankSwitch.checked;
+        const widthPct = m3WidthRange.value;
+        const isBlank = m3TargetBlankCheck.checked;
+        const isBroken = m3SimulateBrokenCheck.checked;
+
+        m3WidthVal.textContent = `${widthPct}%`;
+        m3ImageWrapper.style.width = `${widthPct}%`;
+        m3PreviewImg.alt = altText;
 
         if (isBroken) {
-          m3ImgVisualBox.className = "rounded d-flex flex-column align-items-center justify-content-center bg-danger-subtle text-danger border border-danger p-1 text-center";
-          m3ImgVisualBox.innerHTML = `<i class="bi bi-file-earmark-x fs-5"></i><span style="font-size:0.65rem;">${altText || "Sin alt"}</span>`;
+          m3PreviewImg.src = `https://placehold.co/600x240/334155/f8fafc?text=${encodeURIComponent(
+            altText ? `ALT: ${altText}` : "Error: Imagen rota sin atributo ALT"
+          )}`;
         } else {
-          m3ImgVisualBox.className = "rounded d-flex align-items-center justify-content-center bg-warning-subtle text-warning-emphasis border p-2 text-center";
-          m3ImgVisualBox.innerHTML = `<i class="bi bi-image fs-3"></i>`;
+          m3PreviewImg.src = "https://placehold.co/600x240/e34f26/ffffff?text=HTML5+Multimedia+Preview";
         }
 
-        if (altText) {
-          m3ScreenReaderOutput.textContent = `"Imagen: ${altText}"`;
-          m3A11yAlert.className = "alert alert-success py-1 px-2 mb-2 small";
-          m3A11yAlert.innerHTML = `<i class="bi bi-check-circle-fill me-1"></i>¡Excelente! La imagen tiene descripción accesible.`;
+        if (altText.length > 0) {
+          m3A11yStatus.className = "small mb-2 text-success fw-semibold";
+          m3A11yStatus.innerHTML = `<i class="bi bi-check-circle-fill me-1"></i>Accesibilidad OK: Lector de pantalla leerá "${altText}"`;
         } else {
-          m3ScreenReaderOutput.textContent = `"Imagen sin descripción (el usuario no sabe qué contiene)"`;
-          m3A11yAlert.className = "alert alert-danger py-1 px-2 mb-2 small";
-          m3A11yAlert.innerHTML = `<i class="bi bi-exclamation-triangle-fill me-1"></i>Alerta WCAG: Falta el atributo <code>alt</code> descriptivo.`;
+          m3A11yStatus.className = "small mb-2 text-danger fw-semibold";
+          m3A11yStatus.innerHTML = `<i class="bi bi-exclamation-triangle-fill me-1"></i>Alerta Accesibilidad: El atributo alt está vacío.`;
         }
 
-        m3LinkPreviewCode.textContent = isBlank
-          ? `<a href="https://developer.mozilla.org" target="_blank" rel="noopener">Documentación MDN</a>`
-          : `<a href="https://developer.mozilla.org">Documentación MDN</a>`;
+        if (isBlank) {
+          m3PreviewLink.setAttribute("target", "_blank");
+          m3PreviewLink.setAttribute("rel", "noopener");
+          m3LinkIcon.className = "bi bi-box-arrow-up-right ms-1";
+        } else {
+          m3PreviewLink.removeAttribute("target");
+          m3PreviewLink.removeAttribute("rel");
+          m3LinkIcon.className = "bi bi-arrow-right ms-1";
+        }
+
+        const targetAttrCode = isBlank ? ' target="_blank" rel="noopener"' : "";
+        m3CodeOutput.textContent = `<img src="banner.jpg" alt="${altText}" style="width: ${widthPct}%" />
+<a href="recurso.html"${targetAttrCode}>Explorar Recurso</a>`;
       }
 
       m3AltInput.addEventListener("input", updateMultimediaLab);
-      m3BrokenImgSwitch.addEventListener("change", updateMultimediaLab);
-      m3TargetBlankSwitch.addEventListener("change", updateMultimediaLab);
+      m3WidthRange.addEventListener("input", updateMultimediaLab);
+      m3TargetBlankCheck.addEventListener("change", updateMultimediaLab);
+      m3SimulateBrokenCheck.addEventListener("change", updateMultimediaLab);
+      updateMultimediaLab();
 
       // =========================================================================
-      // 6. MÓDULO 4: RAYOS X SEMÁNTICOS
+      // 6. MÓDULO 4: RAYOS X DE ESTRUCTURA SEMÁNTICA
       // =========================================================================
-      const m4XrayToggle = document.getElementById("m4XrayToggle");
-      const m4Wireframe = document.getElementById("m4Wireframe");
-      const m4ZoneInspector = document.getElementById("m4ZoneInspector");
+      const m4SemanticModeBtn = document.getElementById("m4SemanticModeBtn");
+      const m4DivModeBtn = document.getElementById("m4DivModeBtn");
+      const m4XrayBlocks = document.querySelectorAll(".xray-block");
+      const m4RoleExplanation = document.getElementById("m4RoleExplanation");
 
-      const semanticDescriptions = {
-        header: "<strong><code>&lt;header&gt;</code>:</strong> Representa el encabezado introductorio de la página o de una sección. Suele contener el logotipo, título y buscador.",
-        nav: "<strong><code>&lt;nav&gt;</code>:</strong> Define una sección con enlaces de navegación principales. Ayuda a los lectores de pantalla a saltar directo al menú.",
-        main: "<strong><code>&lt;main&gt;</code> + <code>&lt;article&gt;</code>:</strong> <code>&lt;main&gt;</code> envuelve el contenido único y central del documento (solo uno por página), mientras <code>&lt;article&gt;</code> representa una pieza autocontenida como una noticia o post.",
-        aside: "<strong><code>&lt;aside&gt;</code>:</strong> Contiene información indirectamente relacionada con el contenido principal, como barras laterales, glosarios o enlaces recomendados.",
-        footer: "<strong><code>&lt;footer&gt;</code>:</strong> Pie de página del documento o sección. Incluye datos del autor, derechos de autor y enlaces legales."
+      const semanticInfo = {
+        header: {
+          semanticTag: "<header>",
+          divTag: '<div id="header">',
+          desc: "Representa la cabecera introductoria de la página o sección. Suele contener el logotipo, título principal y buscador."
+        },
+        nav: {
+          semanticTag: "<nav>",
+          divTag: '<div class="nav-menu">',
+          desc: "Define un bloque de enlaces de navegación principales. Los lectores de pantalla permiten saltar directamente a esta etiqueta."
+        },
+        main: {
+          semanticTag: "<main>",
+          divTag: '<div id="main-content">',
+          desc: "Envuelve el contenido único y central del documento. Solo debe existir un <main> visible por página."
+        },
+        article: {
+          semanticTag: "<article>",
+          divTag: '<div class="post-box">',
+          desc: "Representa una pieza de contenido independiente y autocontenida (una noticia, publicación de blog o tarjeta de producto)."
+        },
+        aside: {
+          semanticTag: "<aside>",
+          divTag: '<div class="sidebar">',
+          desc: "Contiene información complementaria o indirectamente relacionada con el contenido principal (glosario, enlaces sugeridos)."
+        },
+        footer: {
+          semanticTag: "<footer>",
+          divTag: '<div id="footer">',
+          desc: "Pie de página que incluye información de autoría, derechos de autor, mapas del sitio o enlaces legales."
+        }
       };
 
-      m4XrayToggle.addEventListener("change", () => {
-        m4Wireframe.classList.toggle("xray-active", m4XrayToggle.checked);
+      let isSemanticMode = true;
+      let activeRoleKey = "header";
+
+      function updateXrayView() {
+        m4XrayBlocks.forEach((block) => {
+          const role = block.getAttribute("data-role");
+          const labelEl = block.querySelector(".xray-label");
+          labelEl.textContent = isSemanticMode ? semanticInfo[role].semanticTag : semanticInfo[role].divTag;
+        });
+
+        const currentInfo = semanticInfo[activeRoleKey];
+        if (isSemanticMode) {
+          m4RoleExplanation.className = "alert alert-secondary mb-0 small";
+          m4RoleExplanation.innerHTML = `<strong><i class="bi bi-check-circle-fill text-success me-1"></i>Rol semántico de <code>${currentInfo.semanticTag}</code>:</strong> ${currentInfo.desc}`;
+        } else {
+          m4RoleExplanation.className = "alert alert-warning mb-0 small";
+          m4RoleExplanation.innerHTML = `<strong><i class="bi bi-exclamation-circle-fill text-warning me-1"></i>Modo Genérico <code>${currentInfo.divTag}</code>:</strong> Para el navegador y Google esto es solo una caja neutra sin significado semántico.`;
+        }
+      }
+
+      m4SemanticModeBtn.addEventListener("click", () => {
+        isSemanticMode = true;
+        m4SemanticModeBtn.className = "btn btn-html active";
+        m4DivModeBtn.className = "btn btn-outline-secondary";
+        updateXrayView();
       });
 
-      document.querySelectorAll(".xray-zone").forEach((zone) => {
-        zone.addEventListener("click", () => {
-          document.querySelectorAll(".xray-zone").forEach((z) => z.classList.remove("selected-zone"));
-          zone.classList.add("selected-zone");
-          const tagKey = zone.getAttribute("data-tag");
-          m4ZoneInspector.innerHTML = semanticDescriptions[tagKey] || "";
+      m4DivModeBtn.addEventListener("click", () => {
+        isSemanticMode = false;
+        m4DivModeBtn.className = "btn btn-dark active";
+        m4SemanticModeBtn.className = "btn btn-outline-secondary";
+        updateXrayView();
+      });
+
+      m4XrayBlocks.forEach((block) => {
+        block.addEventListener("click", (e) => {
+          e.stopPropagation();
+          m4XrayBlocks.forEach((b) => b.classList.remove("active-xray"));
+          block.classList.add("active-xray");
+          activeRoleKey = block.getAttribute("data-role");
+          updateXrayView();
         });
       });
 
+      updateXrayView();
+
       // =========================================================================
-      // 7. MÓDULO 5: GENERADOR DINÁMICO DE FILAS DE TABLA
+      // 7. MÓDULO 5: GENERADOR DE TABLA HTML EN VIVO
       // =========================================================================
-      const m5LangInput = document.getElementById("m5LangInput");
+      const m5TechInput = document.getElementById("m5TechInput");
       const m5RoleInput = document.getElementById("m5RoleInput");
       const m5AddRowBtn = document.getElementById("m5AddRowBtn");
       const m5TableBody = document.getElementById("m5TableBody");
-      const m5TableCodePreview = document.getElementById("m5TableCodePreview");
+      const m5TableCodeOutput = document.getElementById("m5TableCodeOutput");
 
-      const tableRowsData = [{ lang: "HTML5", role: "Estructura y semántica" }];
+      let tableRowsData = [
+        { tech: "HTML5", role: "Estructura y Semántica" },
+        { tech: "Bootstrap 5", role: "Diseño Responsivo" }
+      ];
 
-      function renderTableAndCode() {
+      function renderTableLab() {
         m5TableBody.innerHTML = "";
-        let codeLines = [];
 
-        tableRowsData.forEach((row) => {
+        tableRowsData.forEach((row, index) => {
           const tr = document.createElement("tr");
-          const td1 = document.createElement("td");
-          const td2 = document.createElement("td");
-          td1.textContent = row.lang;
-          td2.textContent = row.role;
-          tr.appendChild(td1);
-          tr.appendChild(td2);
+          tr.innerHTML = `
+            <td class="fw-semibold">${row.tech}</td>
+            <td>${row.role}</td>
+            <td class="text-center">
+              <button type="button" class="btn btn-xs btn-outline-danger btn-sm py-0 px-2 m5-del-btn" data-idx="${index}" title="Eliminar fila">
+                <i class="bi bi-trash"></i>
+              </button>
+            </td>
+          `;
           m5TableBody.appendChild(tr);
-
-          codeLines.push(`<tr>\n  <td>${row.lang}</td>\n  <td>${row.role}</td>\n</tr>`);
         });
 
-        m5TableCodePreview.textContent = codeLines.join("\n");
+        document.querySelectorAll(".m5-del-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const idx = Number(btn.getAttribute("data-idx"));
+            tableRowsData.splice(idx, 1);
+            renderTableLab();
+          });
+        });
+
+        // Construir código HTML limpio
+        const bodyRowsCode = tableRowsData
+          .map(
+            (r) => `    <tr>
+      <td>${r.tech}</td>
+      <td>${r.role}</td>
+    </tr>`
+          )
+          .join("\n");
+
+        m5TableCodeOutput.textContent = `<table>
+  <thead>
+    <tr>
+      <th>Tecnología</th>
+      <th>Rol en la Web</th>
+    </tr>
+  </thead>
+  <tbody>
+${bodyRowsCode || "    <!-- Sin filas -->"}
+  </tbody>
+</table>`;
       }
 
       m5AddRowBtn.addEventListener("click", () => {
-        const lang = m5LangInput.value.trim();
+        const tech = m5TechInput.value.trim();
         const role = m5RoleInput.value.trim();
-        if (!lang || !role) {
-          showToast("Completa ambos campos para añadir la fila.");
+        if (!tech || !role) {
+          showToast("Completa ambos campos para agregar una fila.");
           return;
         }
-        tableRowsData.push({ lang, role });
-        renderTableAndCode();
-        m5LangInput.value = "";
+        tableRowsData.push({ tech, role });
+        m5TechInput.value = "";
         m5RoleInput.value = "";
+        renderTableLab();
       });
 
+      renderTableLab();
+
       // =========================================================================
-      // 8. MÓDULO 6: PROBADOR DE INPUTS Y VALIDACIÓN NATIVA
+      // 8. MÓDULO 6: BANCO DE PRUEBAS DE FORMULARIOS HTML5
       // =========================================================================
       const m6InputTypeSelect = document.getElementById("m6InputTypeSelect");
-      const m6RequiredSwitch = document.getElementById("m6RequiredSwitch");
-      const m6DynamicLabel = document.getElementById("m6DynamicLabel");
-      const m6DynamicInput = document.getElementById("m6DynamicInput");
-      const m6InputCodeTag = document.getElementById("m6InputCodeTag");
+      const m6RequiredCheck = document.getElementById("m6RequiredCheck");
       const m6DemoForm = document.getElementById("m6DemoForm");
-      const m6ValidationMsg = document.getElementById("m6ValidationMsg");
+      const m6DemoLabel = document.getElementById("m6DemoLabel");
+      const m6DemoInput = document.getElementById("m6DemoInput");
+      const m6FormFeedback = document.getElementById("m6FormFeedback");
+      const m6CodeOutput = document.getElementById("m6CodeOutput");
 
-      function updateInputConfig() {
+      function updateFormLab() {
         const type = m6InputTypeSelect.value;
-        const isReq = m6RequiredSwitch.checked;
+        const isRequired = m6RequiredCheck.checked;
 
-        m6ValidationMsg.classList.add("d-none");
-        m6DynamicInput.value = "";
-        m6DynamicInput.type = type;
-        m6DynamicInput.required = isReq;
-        m6DynamicInput.removeAttribute("min");
-        m6DynamicInput.removeAttribute("max");
-        m6DynamicInput.className = type === "color" ? "form-control form-control-color" : "form-control";
+        // Limpiar atributos previos
+        m6DemoInput.removeAttribute("minlength");
+        m6DemoInput.removeAttribute("min");
+        m6DemoInput.removeAttribute("max");
+        m6DemoInput.removeAttribute("placeholder");
+        m6DemoInput.className = "form-control";
+        m6DemoInput.value = "";
+        m6DemoInput.type = type;
 
         let extraAttrs = "";
+
         if (type === "email") {
-          m6DynamicLabel.innerHTML = 'Ingresa un correo válido (<code>type="email"</code>):';
-          m6DynamicInput.placeholder = "ejemplo@dominio.com";
-        } else if (type === "date") {
-          m6DynamicLabel.innerHTML = 'Selecciona una fecha (<code>type="date"</code>):';
-          m6DynamicInput.placeholder = "";
-        } else if (type === "color") {
-          m6DynamicLabel.innerHTML = 'Elige un color (<code>type="color"</code>):';
-          m6DynamicInput.value = "#e34f26";
+          m6DemoLabel.textContent = "Correo electrónico (type='email'):";
+          m6DemoInput.placeholder = "ejemplo@correo.com";
+          extraAttrs = ' placeholder="ejemplo@correo.com"';
+        } else if (type === "text") {
+          m6DemoLabel.textContent = "Nombre de usuario (minlength='4'):";
+          m6DemoInput.placeholder = "Mínimo 4 caracteres";
+          m6DemoInput.setAttribute("minlength", "4");
+          extraAttrs = ' minlength="4" placeholder="Mínimo 4 caracteres"';
         } else if (type === "number") {
-          m6DynamicLabel.innerHTML = 'Número entre 1 y 10 (<code>type="number"</code>):';
-          m6DynamicInput.placeholder = "Ej: 7";
-          m6DynamicInput.min = "1";
-          m6DynamicInput.max = "10";
-          extraAttrs = ' min="1" max="10"';
-        } else if (type === "url") {
-          m6DynamicLabel.innerHTML = 'Dirección web completa (<code>type="url"</code>):';
-          m6DynamicInput.placeholder = "https://ejemplo.com";
+          m6DemoLabel.textContent = "Edad o puntaje (min='1' max='100'):";
+          m6DemoInput.placeholder = "Entre 1 y 100";
+          m6DemoInput.setAttribute("min", "1");
+          m6DemoInput.setAttribute("max", "100");
+          extraAttrs = ' min="1" max="100"';
+        } else if (type === "date") {
+          m6DemoLabel.textContent = "Fecha de entrega (type='date'):";
+        } else if (type === "color") {
+          m6DemoLabel.textContent = "Color favorito de marca (type='color'):";
+          m6DemoInput.className = "form-control form-control-color";
+          m6DemoInput.value = "#e34f26";
+        } else if (type === "range") {
+          m6DemoLabel.textContent = "Nivel de satisfacción (type='range'):";
+          m6DemoInput.className = "form-range";
+          m6DemoInput.setAttribute("min", "0");
+          m6DemoInput.setAttribute("max", "10");
+          m6DemoInput.value = "8";
+          extraAttrs = ' min="0" max="10"';
         }
 
-        const reqStr = isReq ? " required" : "";
-        m6InputCodeTag.textContent = `<input id="campo" type="${type}"${extraAttrs}${reqStr} />`;
+        if (isRequired) {
+          m6DemoInput.setAttribute("required", "");
+        } else {
+          m6DemoInput.removeAttribute("required");
+        }
+
+        const reqAttr = isRequired ? " required" : "";
+        m6CodeOutput.textContent = `<label for="campo">Etiqueta</label>
+<input id="campo" type="${type}"${extraAttrs}${reqAttr} />`;
+        m6FormFeedback.className = "small text-body-secondary";
+        m6FormFeedback.textContent = "Pulsa 'Validar y Enviar' para comprobar la validación nativa del navegador.";
       }
 
-      m6InputTypeSelect.addEventListener("change", updateInputConfig);
-      m6RequiredSwitch.addEventListener("change", updateInputConfig);
+      m6InputTypeSelect.addEventListener("change", updateFormLab);
+      m6RequiredCheck.addEventListener("change", updateFormLab);
 
       m6DemoForm.addEventListener("submit", (e) => {
-        e.preventDefault(); // Evitar recarga si pasa la validación nativa del navegador
-        m6ValidationMsg.classList.remove("d-none");
+        e.preventDefault();
+        m6FormFeedback.className = "small text-success fw-semibold";
+        m6FormFeedback.innerHTML = `<i class="bi bi-check-circle-fill me-1"></i>¡Validación HTML5 superada! Valor recibido: <code>${m6DemoInput.value || "(vacío permitido)"}</code>`;
       });
 
+      updateFormLab();
+
       // =========================================================================
-      // 9. EVALUACIÓN FINAL: QUIZ DE 5 PREGUNTAS SOBRE HTML5
+      // 9. EVALUACIÓN FINAL: MINI-QUIZ INTERACTIVO DE HTML5
       // =========================================================================
-      const quizData = [
+      // 9. EVALUACIÓN FINAL: QUIZ INTERACTIVO DE 5 PREGUNTAS SOBRE HTML5
+      // =========================================================================
+      const quizQuestions = [
         {
-          question: "1. ¿Cuál es la función principal de la sección <head> en un documento HTML5?",
+          id: "q1",
+          moduleRef: "Módulo 01 • Estructura Base",
+          question: "1. ¿Cuál es la función principal de la etiqueta <head> dentro de un documento HTML5?",
           options: [
-            "Mostrar el logotipo y el menú de navegación visible en la parte superior.",
-            "Contener metadatos invisibles como la codificación UTF-8, el título de la pestaña y enlaces a hojas de estilo.",
-            "Almacenar únicamente el pie de página y los derechos de autor."
+            "Mostrar el logotipo principal y el menú de navegación visible en la parte superior.",
+            "Alojar metadatos técnicos (UTF-8, viewport, título de pestaña y hojas de estilo) que no se dibujan como contenido visible.",
+            "Definir el pie de página con la información legal y los derechos de autor."
           ],
           correctIndex: 1,
-          explanation: "<head> contiene información técnica y metadatos para el navegador y los buscadores; el contenido visible va dentro de <body>."
+          explanation: "La etiqueta <head> contiene la configuración y metadatos del documento para el navegador y los motores de búsqueda; todo lo visible para el usuario debe ir dentro de <body>."
         },
         {
-          question: "2. ¿Por qué debemos elegir <h1>, <h2> o <h3> según la importancia del texto y no por su tamaño visual?",
+          id: "q2",
+          moduleRef: "Módulo 02 • Jerarquía y Texto",
+          question: "2. ¿Por qué se recomienda utilizar las etiquetas <h1> a <h6> según la estructura lógica del contenido y no por su tamaño de letra?",
           options: [
-            "Porque los navegadores modernos prohíben cambiar el tamaño de fuente con CSS.",
-            "Para estructurar una jerarquía lógica que ayude al posicionamiento SEO y a los lectores de pantalla.",
-            "Porque <h1> solo funciona si está dentro de un formulario."
+            "Porque los navegadores modernos bloquean cualquier cambio de tamaño con CSS en los encabezados.",
+            "Para construir un esquema jerárquico claro que facilite el posicionamiento SEO y la navegación con lectores de pantalla.",
+            "Porque la etiqueta <h1> únicamente funciona si se coloca dentro de un formulario."
           ],
           correctIndex: 1,
-          explanation: "La jerarquía de encabezados crea el índice lógico de la página para buscadores y tecnologías de asistencia; el tamaño visual se ajusta con CSS."
+          explanation: "Los encabezados definen la arquitectura semántica del texto para buscadores y tecnologías de asistencia; el tamaño visual siempre debe controlarse mediante CSS."
         },
         {
-          question: "3. ¿Qué atributo es indispensable en una etiqueta <img> para garantizar la accesibilidad web?",
+          id: "q3",
+          moduleRef: "Módulo 03 • Multimedia y Accesibilidad",
+          question: "3. ¿Qué atributo es obligatorio en una etiqueta <img> para cumplir con las normas de accesibilidad web (WCAG)?",
           options: [
-            "alt (texto alternativo descriptivo)",
-            "target (destino de apertura)",
-            "controls (controles de reproducción)"
+            "alt (texto alternativo que describe el contenido de la imagen)",
+            "target (ventana o pestaña donde se abrirá la imagen)",
+            "controls (barra de reproducción nativa de medios)"
           ],
           correctIndex: 0,
-          explanation: "El atributo alt permite que los lectores de pantalla describan la imagen a personas con discapacidad visual y sirve de respaldo si la imagen falla."
+          explanation: "El atributo alt proporciona una descripción textual para lectores de pantalla y se muestra como respaldo en pantalla si la imagen no logra cargarse."
         },
         {
-          question: "4. ¿Cuál de las siguientes etiquetas representa el contenido principal y único de una página en HTML5 semántico?",
+          id: "q4",
+          moduleRef: "Módulo 04 • HTML5 Semántico",
+          question: "4. En HTML5 semántico, ¿qué etiqueta se utiliza para envolver el contenido principal y único de una página?",
           options: [
             "<aside>",
             "<main>",
-            "<div id='principal'>"
+            "<div class='contenido'>"
           ],
           correctIndex: 1,
-          explanation: "<main> identifica el bloque de contenido central y único del documento (debe haber solo uno visible por página)."
+          explanation: "La etiqueta <main> delimita el contenido central y exclusivo del documento (solo debe existir un elemento <main> visible por página), mejorando la accesibilidad y el SEO."
         },
         {
-          question: "5. ¿Cómo se asocia correctamente una etiqueta <label> con un campo <input> para mejorar la accesibilidad?",
+          id: "q5",
+          moduleRef: "Módulo 06 • Formularios y Validación",
+          question: "5. ¿Cómo se vincula correctamente una etiqueta <label> con su campo <input> correspondiente en HTML5?",
           options: [
-            "Colocando ambos dentro de una tabla <table>.",
-            "Haciendo coincidir el atributo 'for' del <label> con el atributo 'id' del <input>.",
-            "Usando el atributo 'alt' dentro del <input>."
+            "Colocando ambos elementos dentro de una celda de tabla <td>.",
+            "Asignando al atributo 'for' del <label> exactamente el mismo valor que el atributo 'id' del <input>.",
+            "Escribiendo el atributo 'alt' dentro de la etiqueta <input>."
           ],
           correctIndex: 1,
-          explanation: "Vincular <label for='x'> con <input id='x'> permite que los lectores de pantalla anuncien el campo y amplía el área táctil al hacer clic."
+          explanation: "La asociación explícita mediante <label for='campo'> e <input id='campo'> permite que los lectores de pantalla anuncien el campo y activa el enfoque al hacer clic sobre el texto de la etiqueta."
         }
       ];
 
       const quizContainer = document.getElementById("quizContainer");
+      const quizProgressBadge = document.getElementById("quizProgressBadge");
       const quizScoreBadge = document.getElementById("quizScoreBadge");
+      const quizInternalProgress = document.getElementById("quizInternalProgress");
       const quizFinalResult = document.getElementById("quizFinalResult");
       const quizFinalTitle = document.getElementById("quizFinalTitle");
       const quizFinalMessage = document.getElementById("quizFinalMessage");
       const quizRestartBtn = document.getElementById("quizRestartBtn");
 
-      let answeredCount = 0;
-      let correctCount = 0;
+      // Estado centralizado e inmutable por pregunta del quiz
+      let quizState = [];
+
+      function initQuizState() {
+        quizState = quizQuestions.map(() => ({
+          answered: false,
+          selectedIndex: null,
+          isCorrect: false
+        }));
+      }
+
+      function updateQuizScoreboard() {
+        const total = quizQuestions.length;
+        const answered = quizState.filter((item) => item.answered).length;
+        const correct = quizState.filter((item) => item.isCorrect).length;
+        const pct = Math.round((answered / total) * 100);
+
+        quizProgressBadge.textContent = `Respondidas: ${answered} / ${total}`;
+        quizScoreBadge.textContent = `Puntaje: ${correct} / ${total}`;
+        quizInternalProgress.style.width = `${pct}%`;
+
+        if (answered === total) {
+          quizFinalResult.classList.remove("d-none");
+          if (correct === total) {
+            quizFinalResult.className = "alert alert-success mt-4 rounded-3 shadow-sm";
+            quizFinalTitle.textContent = `🏆 ¡Puntaje perfecto! ${correct} de ${total} respuestas correctas.`;
+            quizFinalMessage.textContent = "Dominas por completo la estructura, semántica, tablas, accesibilidad y formularios nativos de HTML5.";
+          } else if (correct >= 4) {
+            quizFinalResult.className = "alert alert-success mt-4 rounded-3 shadow-sm";
+            quizFinalTitle.textContent = `🎉 ¡Excelente trabajo! Obtuviste ${correct} de ${total} puntos.`;
+            quizFinalMessage.textContent = "Tienes una base muy sólida en HTML5 moderno. Revisa el detalle de la pregunta fallida si deseas perfeccionar.";
+          } else if (correct >= 3) {
+            quizFinalResult.className = "alert alert-info mt-4 rounded-3 shadow-sm";
+            quizFinalTitle.textContent = `👍 ¡Buen intento! Obtuviste ${correct} de ${total} puntos.`;
+            quizFinalMessage.textContent = "Aprobaste los conceptos clave, pero te sugerimos repasar los laboratorios de los módulos donde tuviste dudas.";
+          } else {
+            quizFinalResult.className = "alert alert-warning mt-4 rounded-3 shadow-sm";
+            quizFinalTitle.textContent = `📚 Obtuviste ${correct} de ${total} puntos.`;
+            quizFinalMessage.textContent = "Te recomendamos volver a practicar con los 6 laboratorios interactivos de arriba y reiniciar esta evaluación.";
+          }
+        } else {
+          quizFinalResult.classList.add("d-none");
+        }
+      }
 
       function renderQuiz() {
+        initQuizState();
         quizContainer.innerHTML = "";
-        answeredCount = 0;
-        correctCount = 0;
-        quizScoreBadge.textContent = "Progreso: 0 / 5";
-        quizFinalResult.classList.add("d-none");
+        updateQuizScoreboard();
 
-        quizData.forEach((item, qIndex) => {
-          const card = document.createElement("div");
-          card.className = "p-3 border rounded-3 bg-body-tertiary";
+        quizQuestions.forEach((qItem, qIdx) => {
+          const cardEl = document.createElement("div");
+          cardEl.className = "p-3 p-md-4 border rounded-3 bg-body-tertiary shadow-sm";
+          cardEl.id = `quiz-card-${qIdx}`;
 
-          const optionsHtml = item.options
-            .map(
-              (opt, oIndex) => `
-              <button type="button" class="btn btn-outline-secondary text-start quiz-opt-btn" data-q="${qIndex}" data-o="${oIndex}">
-                <span class="badge bg-secondary-subtle text-body me-2">${String.fromCharCode(65 + oIndex)}</span>${opt}
-              </button>
-            `
-            )
-            .join("");
+          // Etiqueta del módulo de referencia
+          const badgeEl = document.createElement("span");
+          badgeEl.className = "badge bg-secondary-subtle text-body-secondary mb-2";
+          badgeEl.textContent = qItem.moduleRef;
+          cardEl.appendChild(badgeEl);
 
-          card.innerHTML = `
-            <h6 class="fw-bold mb-3">${item.question}</h6>
-            <div class="d-grid gap-2 mb-2" id="quiz-options-${qIndex}">
-              ${optionsHtml}
-            </div>
-            <div id="quiz-feedback-${qIndex}" class="small mt-2 d-none p-2 rounded"></div>
-          `;
+          // Enunciado de la pregunta (usando textContent para evitar interpretación de etiquetas HTML como nodos)
+          const questionTitle = document.createElement("h6");
+          questionTitle.className = "fw-bold mb-3 fs-6";
+          questionTitle.textContent = qItem.question;
+          cardEl.appendChild(questionTitle);
 
-          quizContainer.appendChild(card);
-        });
+          // Contenedor de botones de opción
+          const optionsGroup = document.createElement("div");
+          optionsGroup.className = "d-grid gap-2";
+          optionsGroup.id = `quiz-options-${qIdx}`;
 
-        document.querySelectorAll(".quiz-opt-btn").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const qIdx = Number(btn.getAttribute("data-q"));
-            const oIdx = Number(btn.getAttribute("data-o"));
-            handleQuizAnswer(qIdx, oIdx);
+          qItem.options.forEach((optText, oIdx) => {
+            const optBtn = document.createElement("button");
+            optBtn.type = "button";
+            optBtn.className = "btn btn-outline-secondary text-start d-flex align-items-start gap-2 py-2 px-3";
+            optBtn.setAttribute("data-q-index", String(qIdx));
+            optBtn.setAttribute("data-o-index", String(oIdx));
+
+            const letterBadge = document.createElement("span");
+            letterBadge.className = "badge bg-secondary text-white mt-1";
+            letterBadge.textContent = String.fromCharCode(65 + oIdx);
+
+            const textSpan = document.createElement("span");
+            textSpan.textContent = optText;
+
+            optBtn.appendChild(letterBadge);
+            optBtn.appendChild(textSpan);
+
+            optBtn.addEventListener("click", () => selectQuizOption(qIdx, oIdx));
+            optionsGroup.appendChild(optBtn);
           });
+
+          cardEl.appendChild(optionsGroup);
+
+          // Contenedor de retroalimentación técnica (oculto hasta responder)
+          const feedbackBox = document.createElement("div");
+          feedbackBox.id = `quiz-feedback-${qIdx}`;
+          feedbackBox.className = "small mt-3 p-3 rounded d-none";
+          cardEl.appendChild(feedbackBox);
+
+          quizContainer.appendChild(cardEl);
         });
       }
 
-      function handleQuizAnswer(qIndex, selectedIndex) {
-        const optionsWrapper = document.getElementById(`quiz-options-${qIndex}`);
-        const buttons = optionsWrapper.querySelectorAll("button");
-        if (buttons[0].disabled) return;
+      function selectQuizOption(qIdx, selectedIdx) {
+        // Evitar modificar una pregunta ya respondida
+        if (quizState[qIdx].answered) return;
 
-        const item = quizData[qIndex];
-        const isCorrect = selectedIndex === item.correctIndex;
-        const feedbackEl = document.getElementById(`quiz-feedback-${qIndex}`);
+        const qItem = quizQuestions[qIdx];
+        const isCorrect = selectedIdx === qItem.correctIndex;
 
-        buttons.forEach((b, idx) => {
-          b.disabled = true;
-          b.classList.remove("btn-outline-secondary");
-          if (idx === item.correctIndex) {
-            b.classList.add("btn-success");
-          } else if (idx === selectedIndex && !isCorrect) {
-            b.classList.add("btn-danger");
+        // Guardar respuesta en el estado
+        quizState[qIdx] = {
+          answered: true,
+          selectedIndex: selectedIdx,
+          isCorrect: isCorrect
+        };
+
+        // Actualizar estilos y bloquear botones de esta pregunta
+        const optionsGroup = document.getElementById(`quiz-options-${qIdx}`);
+        const buttons = optionsGroup.querySelectorAll("button");
+
+        buttons.forEach((btn, idx) => {
+          btn.disabled = true;
+          btn.classList.remove("btn-outline-secondary");
+
+          if (idx === qItem.correctIndex) {
+            btn.classList.add("btn-success", "fw-semibold");
+          } else if (idx === selectedIdx && !isCorrect) {
+            btn.classList.add("btn-danger");
           } else {
-            b.classList.add("btn-outline-secondary", "opacity-50");
+            btn.classList.add("btn-outline-secondary", "opacity-50");
           }
         });
 
-        answeredCount++;
-        if (isCorrect) {
-          correctCount++;
-          feedbackEl.className = "small mt-2 p-2 rounded bg-success-subtle text-success-emphasis";
-          feedbackEl.innerHTML = `<i class="bi bi-check-circle-fill me-1"></i><strong>¡Correcto!</strong> ${item.explanation}`;
-        } else {
-          feedbackEl.className = "small mt-2 p-2 rounded bg-danger-subtle text-danger-emphasis";
-          feedbackEl.innerHTML = `<i class="bi bi-x-circle-fill me-1"></i><strong>Incorrecto.</strong> ${item.explanation}`;
-        }
+        // Mostrar explicación técnica de forma segura (sin que etiquetas HTML en texto rompan el DOM)
+        const feedbackBox = document.getElementById(`quiz-feedback-${qIdx}`);
+        feedbackBox.innerHTML = "";
+        feedbackBox.className = isCorrect
+          ? "small mt-3 p-3 rounded bg-success-subtle text-success-emphasis border border-success-subtle"
+          : "small mt-3 p-3 rounded bg-danger-subtle text-danger-emphasis border border-danger-subtle";
 
-        quizScoreBadge.textContent = `Progreso: ${answeredCount} / 5 (${correctCount} aciertos)`;
+        const statusStrong = document.createElement("strong");
+        statusStrong.textContent = isCorrect ? "✓ ¡Respuesta correcta! " : "✕ Respuesta incorrecta. ";
 
-        if (answeredCount === quizData.length) {
-          quizFinalResult.classList.remove("d-none");
-          if (correctCount >= 4) {
-            quizFinalResult.className = "alert alert-success mt-4 rounded-3";
-            quizFinalTitle.textContent = `🎉 ¡Excelente dominio! Obtuviste ${correctCount} de 5 aciertos.`;
-            quizFinalMessage.textContent = "Comprendes perfectamente la estructura, semántica y accesibilidad de HTML5.";
-          } else {
-            quizFinalResult.className = "alert alert-warning mt-4 rounded-3";
-            quizFinalTitle.textContent = `📚 Obtuviste ${correctCount} de 5 aciertos.`;
-            quizFinalMessage.textContent = "Repasa los laboratorios interactivos de arriba y vuelve a intentarlo.";
-          }
-        }
+        const explanationSpan = document.createElement("span");
+        explanationSpan.textContent = qItem.explanation;
+
+        feedbackBox.appendChild(statusStrong);
+        feedbackBox.appendChild(explanationSpan);
+
+        updateQuizScoreboard();
       }
 
       quizRestartBtn.addEventListener("click", renderQuiz);
@@ -1539,4 +1771,4 @@
     });
   </script>
 </body>
-</html>```
+</html>
